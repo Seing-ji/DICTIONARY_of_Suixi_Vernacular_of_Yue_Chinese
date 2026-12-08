@@ -364,7 +364,11 @@
     .lmz-matrix-table th, .lmz-matrix-table td { border: 1px solid var(--border-color); padding: 8px; text-align: center; vertical-align: middle; }
     .lmz-matrix-table thead th { background: #f0f4fa; position: sticky; top: 0; font-family: "Be Vietnam Pro", serif; }
     .lmz-matrix-rowhead { background: #f7f9fc; font-family: "Be Vietnam Pro", serif; white-space: nowrap; position: sticky; left: 0; z-index: 1; }
-    .lmz-main-row .lmz-matrix-rowhead { color: var(--primary-color); font-weight: 600; }
+    .lmz-main-row     
+    .lmz-matrix-rowhead {
+        color: var(--primary-color) !important;
+        font-weight: 600;
+    }
     .lmz-glide-row { background: #fafbfd; }
     .lmz-glide-tag { display: inline-block; font-size: 0.7rem; background: #e8eef7; color: #6b8cbc; border-radius: 4px; padding: 1px 6px; margin-right: 4px; }
     .lmz-cell-text { font-size: 1rem; line-height: 1.3; }
@@ -377,8 +381,17 @@
     .lmz-mobile-glide { margin-top: 8px; padding-left: 12px; border-left: 3px solid #e8eef7; }
     .lmz-list-scroll { overflow-x: auto; border: 1px solid var(--border-color); border-radius: 6px; }
     .lmz-list-table { border-collapse: collapse; width: 100%; }
-    .lmz-list-table th, .lmz-list-table td { border: 1px solid var(--border-color); padding: 8px 12px; text-align: left; }
+    .lmz-list-table th, 
+    .lmz-list-table td {
+        text-align: center !important; /* 强制居中 */
+        vertical-align: middle !important;
+    }
     .lmz-list-table thead th { background: #f0f4fa; }
+        .lmz-list-table td:nth-child(2),
+    .lmz-list-table td:nth-child(3) {
+        color: var(--primary-color) !important;
+        font-weight: 500;
+    }
     
     /* 阅读区 */
     .reading-item { border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 18px; overflow: hidden; background: white; }
@@ -1168,18 +1181,16 @@ if ('serviceWorker' in navigator) {
             .catch(e => console.log('SW 注册失败：', e));
     });
 }
-    /* 强制新板块的文字使用拉丁字体（中文回退到仿宋） */
-    #panel-romanization, 
-    #panel-reading, 
-    #panel-intro,
-    .lmz-group,
-    .reading-item,
-    .intro-section {
+    /* 1. 让容器支持中英字体自动回退 */
+    #panel-romanization, #panel-reading, #panel-intro,
+    #romanization-container, #reading-container, #intro-container {
         font-family: "Be Vietnam Pro", "Fangsong", "仿宋", "Times New Roman", Times, serif !important;
     }
-    /* 强制罗马字表格里的所有单元格都生效 */
-    .lmz-matrix-table th, .lmz-matrix-table td,
-    .lmz-grid-cell, .lmz-list-table td, .lmz-list-table th {
+
+    /* 2. 强制表格内所有单元格的拉丁字母使用字体（非常暴力，连嵌套的 <b>、<span> 都不放过） */
+    .lmz-matrix-table *, 
+    .lmz-list-table *, 
+    .lmz-grid-cell * {
         font-family: "Be Vietnam Pro", "Fangsong", "仿宋", serif !important;
     }
 </script>
