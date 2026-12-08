@@ -366,7 +366,6 @@
     .lmz-matrix-rowhead { background: #f7f9fc; font-family: "Be Vietnam Pro", serif; white-space: nowrap; position: sticky; left: 0; z-index: 1; }
     .lmz-main-row .lmz-matrix-rowhead { color: var(--primary-color); font-weight: 600; }
     .lmz-glide-row { background: #fafbfd; }
-    .lmz-glide-row .lmz-matrix-rowhead, .lmz-glide-row td { color: #999; }
     .lmz-glide-tag { display: inline-block; font-size: 0.7rem; background: #e8eef7; color: #6b8cbc; border-radius: 4px; padding: 1px 6px; margin-right: 4px; }
     .lmz-cell-text { font-size: 1rem; line-height: 1.3; }
     .lmz-empty { background: #fcfcfc; }
@@ -1169,6 +1168,20 @@ if ('serviceWorker' in navigator) {
             .catch(e => console.log('SW 注册失败：', e));
     });
 }
+    /* 强制新板块的文字使用拉丁字体（中文回退到仿宋） */
+    #panel-romanization, 
+    #panel-reading, 
+    #panel-intro,
+    .lmz-group,
+    .reading-item,
+    .intro-section {
+        font-family: "Be Vietnam Pro", "Fangsong", "仿宋", "Times New Roman", Times, serif !important;
+    }
+    /* 强制罗马字表格里的所有单元格都生效 */
+    .lmz-matrix-table th, .lmz-matrix-table td,
+    .lmz-grid-cell, .lmz-list-table td, .lmz-list-table th {
+        font-family: "Be Vietnam Pro", "Fangsong", "仿宋", serif !important;
+    }
 </script>
 </body>
 </html>
