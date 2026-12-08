@@ -1,39 +1,44 @@
 /* 韵母 matrix 渲染器 */
 function renderMatrix(group) {
-  const cols = group.colHeaders;
+  const cols = group.colHeaders; // 7个韵尾列
   let html = `<div class="lmz-group"><h3 class="lmz-group-title">${group.title}</h3>`;
 
-  // 桌面表格（表头只有：主要元音 + 7个韵尾，没有任何多余的列）
+  // 桌面表格
   html += `<div class="lmz-matrix-desktop"><div class="lmz-matrix-scroll"><table class="lmz-matrix-table">`;
-  html += `<thead><tr><th class="lmz-matrix-rowhead">${group.rowHeaderLabel || ''}</th>`;
+  
+  // 表头：一共 1 + 7 = 8 列
+  html += `<thead><tr>`;
+  html += `<th class="lmz-matrix-rowhead">${group.rowHeaderLabel || '主要元音'}</th>`;
   cols.forEach(c => { html += `<th>${c}</th>`; });
   html += `</tr></thead><tbody>`;
   
   group.rowGroups.forEach(rg => {
     const glides = rg.glides || [];
     const glideCount = glides.length;
-    // 计算当前主元音组的总行数（本体 1 行 + 滑音 n 行）
     const totalRows = 1 + glideCount;
 
     // 1. 渲染主元音本体行
     html += `<tr class="lmz-main-row">`;
-    // 主元音格：如果有滑音，使用 rowspan 合并行，并用 .lmz-ipa 包裹以显示正确的音标字体
+    // 第一列：主元音（跨行合并）
     html += `<th class="lmz-matrix-rowhead" rowspan="${totalRows}"><span class="lmz-ipa">${rg.main.vowel}</span></th>`;
     
-    // 韵尾部分
-    rg.main.cells.forEach(cell => {
-      html += `<td>${cell ? formatCellContent(cell) : '<div class="lmz-empty"></div>'}</td>`;
-    });
+    // 第2到8列：7个韵尾（强制循环7次，为空也输出空td，杜绝错位）
+    for (let i = 0; i < cols.length; i++) {
+        const cell = rg.main.cells[i];
+        html += `<td>${cell ? formatCellContent(cell) : '<div class="lmz-empty"></div>'}</td>`;
+    }
     html += `</tr>`;
 
     // 2. 渲染滑音行
-    glides.forEach((g, idx) => {
+    glides.forEach((g) => {
       html += `<tr class="lmz-glide-row">`;
-      // 第一个 td 被主元音 rowspan 占用了，这里直接渲染后面的韵尾
+      // 注意：这里千万不要输出第一列的主元音了！因为上面用了 rowspan 已经霸占了！
       
-      g.cells.forEach(cell => {
+      // 直接循环 7 次输出 7 个韵尾
+      for (let i = 0; i < cols.length; i++) {
+        const cell = g.cells[i];
         html += `<td>${cell ? formatCellContent(cell) : '<div class="lmz-empty"></div>'}</td>`;
-      });
+      }
       html += `</tr>`;
     });
   });
@@ -58,15 +63,16 @@ function renderMatrix(group) {
 
 function renderMatrixMobileCells(cells, colHeaders) {
   let html = `<div class="lmz-mobile-cells">`;
-  cells.forEach((cell, i) => {
+  colHeaders.forEach((col, i) => {
+    const cell = cells[i];
     if (!cell) return;
-    html += `<div class="lmz-mobile-cell"><span class="lmz-mobile-tail">${colHeaders[i]}</span>${formatCellContent(cell)}</div>`;
+    html += `<div class="lmz-mobile-cell"><span class="lmz-mobile-tail">${col}</span>${formatCellContent(cell)}</div>`;
   });
   html += `</div>`;
   return html;
 }
 
-/* 完美拆分拉丁字符和中文（修复上标错位） */
+/* 完美拆分拉丁字符和中文 */
 function splitTextAndLatin(text) {
   if (!text) return '';
   let result = '';
