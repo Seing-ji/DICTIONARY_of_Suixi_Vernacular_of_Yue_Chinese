@@ -469,6 +469,7 @@
     /* 2. 让韵母格子里的拉丁字母变蓝 */
     .lmz-latin {
         color: var(--primary-color) !important;
+        font-weight: bold !important;
         font-family: "Be Vietnam Pro", "Times New Roman", Times, serif !important;
     }
 
@@ -497,15 +498,16 @@
         vertical-align: middle !important;
     }
     
-    /* 第2列：調類（中文）保持深色 */
-    .lmz-list-table td:nth-child(2) {
+    /* 调值列（第3列）恢复深色 */
+    .lmz-list-table td:nth-child(3) {
         color: var(--text-color) !important;
     }
     
-    /* 第3列：調值 和 第4列里的拉丁字母，变成主题蓝 */
-    .lmz-list-latin {
+    /* 只有带 .lmz-latin 类名的（用例里的字母、国语字）才变蓝 */
+    .lmz-latin {
         color: var(--primary-color) !important;
         font-weight: 500 !important;
+        font-weight: bold !important;
         font-family: "Be Vietnam Pro", "Times New Roman", Times, serif !important;
     }
 
