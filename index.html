@@ -471,16 +471,12 @@
         font-family: "Be Vietnam Pro", "Fangsong", "仿宋", "Times New Roman", Times, serif !important;
     }
 
-    /* 2. 韵母的行头（主要元音）变蓝加粗 */
+    /* 2. 韵母的行头（主要元音符号）变蓝加粗 */
     .lmz-matrix-rowhead {
         color: var(--primary-color) !important;
         font-weight: 600 !important;
     }
-    /* 滑音的 tag 保持浅色，但里面的文字恢复正常黑色 */
-    .lmz-glide-row .lmz-matrix-rowhead {
-        color: var(--text-color) !important;
-    }
-
+    
     /* 3. 声调表格：全部居中 */
     .lmz-list-table th, 
     .lmz-list-table td {
@@ -494,13 +490,30 @@
         font-weight: 500 !important;
     }
 
-    /* 5. 彻底取消滑音背景和标灰 */
+    /* 5. 彻底取消滑音背景和标灰（文字恢复深色） */
     .lmz-glide-row {
         background: transparent !important;
     }
     .lmz-glide-row td, 
     .lmz-glide-row .lmz-cell-text {
         color: var(--text-color) !important;
+    }
+
+    /* ====== 核心定制部分 ====== */
+    
+    /* 6. 韵母格子里的拉丁字（如 a家 的 a）变蓝 */
+    .lmz-cell-text {
+        color: var(--primary-color) !important;
+    }
+    
+    /* 注意：这里特意不写 .lmz-ipa 的颜色，让它保持默认的深灰/黑色 */
+
+    /* 7. IPA 音标字号大一号，并强制 Times New Roman（但颜色不变） */
+    .lmz-cell-text .lmz-ipa, 
+    .lmz-grid-symbol .lmz-ipa {
+        font-family: "Times New Roman", Times, serif !important;
+        font-size: 1.05em !important; 
+        color: #888 !important; /* 保持原本淡淡的灰色，或者你想要纯黑可以改成 #333 */
     }
 </style>
 </head>
