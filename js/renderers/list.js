@@ -7,8 +7,8 @@ function renderList(group) {
   group.rows.forEach(row => {
     html += `<tr>`;
     row.forEach((cell, index) => {
-        // 第2列（調類）和第3列（調值）加上特定类名
         if (index === 1 || index === 2) {
+            // 将調類、調值包裹起来，方便上色
             html += `<td><span class="lmz-list-latin">${cell}</span></td>`;
         } else {
             html += `<td>${cell}</td>`;
