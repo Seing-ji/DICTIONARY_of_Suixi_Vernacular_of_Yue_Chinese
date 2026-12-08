@@ -490,30 +490,36 @@
         color: var(--primary-color) !important;
         font-weight: 600 !important;
     }
-    .lmz-glide-row .lmz-matrix-rowhead {
-        color: var(--text-color) !important; /* 滑音行头恢复深色 */
-    }
-
-    /* 6. 声调表格：居中，且拉丁字母变蓝 */
+    
+    /* 6. 声调表格：居中、精准上色 */
     .lmz-list-table th, .lmz-list-table td {
         text-align: center !important;
         vertical-align: middle !important;
     }
+    
+    /* 第2列：調類（中文）保持深色 */
+    .lmz-list-table td:nth-child(2) {
+        color: var(--text-color) !important;
+    }
+    
+    /* 第3列：調值 和 第4列里的拉丁字母，变成主题蓝 */
     .lmz-list-latin {
         color: var(--primary-color) !important;
         font-weight: 500 !important;
         font-family: "Be Vietnam Pro", "Times New Roman", Times, serif !important;
     }
 
-    /* 7. 彻底取消滑音标灰和背景 */
+    /* 7. 彻底取消滑音标灰和背景，且滑音里的拉丁字统一变蓝 */
     .lmz-glide-row {
         background: transparent !important;
     }
-    .lmz-glide-row td, .lmz-glide-row .lmz-latin, .lmz-glide-row .lmz-chinese {
-        color: var(--text-color) !important;
+    .lmz-glide-row .lmz-chinese {
+        color: var(--text-color) !important; /* 中文保持深色 */
     }
-    .lmz-glide-row .lmz-latin {
-        color: var(--primary-color) !important; /* 滑音里的拉丁字依然保持蓝色 */
+    /* 下面这行确保滑音里的拉丁字母也变蓝，和普通韵母保持一致 */
+    .lmz-glide-row .lmz-latin, 
+    .lmz-glide-row .lmz-matrix-rowhead {
+        color: var(--primary-color) !important; 
     }
 </style>
 </head>
