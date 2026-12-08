@@ -492,23 +492,29 @@
         font-weight: 600 !important;
     }
     
-    /* 6. 声调表格：居中、精准上色 */
-    .lmz-list-table th, .lmz-list-table td {
-        text-align: center !important;
-        vertical-align: middle !important;
-    }
+    /* ====== 声调表格精准调整 ====== */
     
-    /* 调值列（第3列）恢复深色 */
+    /* 6. 强制取消第2列（调类）和第3列（调值）的蓝色设定 */
+    .lmz-list-table td:nth-child(2),
     .lmz-list-table td:nth-child(3) {
         color: var(--text-color) !important;
     }
-    
-    /* 只有带 .lmz-latin 类名的（用例里的字母、国语字）才变蓝 */
+
+    /* 6.1 拉丁字母变蓝、加粗，并修复上标对齐 */
     .lmz-latin {
         color: var(--primary-color) !important;
-        font-weight: 500 !important;
         font-weight: bold !important;
         font-family: "Be Vietnam Pro", "Times New Roman", Times, serif !important;
+        /* 关键：inline 保证它和中文在同一行，不会被当成块级元素挤下去 */
+        display: inline !important; 
+        line-height: 1.5 !important;
+    }
+
+    /* 6.2. 汉字保持黑色仿宋 */
+    .lmz-chinese {
+        color: var(--text-color) !important;
+        font-family: "Fangsong", "仿宋", serif !important;
+        display: inline !important;
     }
 
     /* 7. 彻底取消滑音标灰和背景，且滑音里的拉丁字统一变蓝 */
