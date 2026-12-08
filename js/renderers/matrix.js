@@ -3,7 +3,7 @@ function renderMatrix(group) {
   const cols = group.colHeaders;
   let html = `<div class="lmz-group"><h3 class="lmz-group-title">${group.title}</h3>`;
 
-  // 桌面表格（表头只有：主要元音 + 7个韵尾，去掉了独立的滑音列）
+  // 桌面表格（表头只有：主要元音 + 7个韵尾，没有任何多余的列）
   html += `<div class="lmz-matrix-desktop"><div class="lmz-matrix-scroll"><table class="lmz-matrix-table">`;
   html += `<thead><tr><th class="lmz-matrix-rowhead">${group.rowHeaderLabel || ''}</th>`;
   cols.forEach(c => { html += `<th>${c}</th>`; });
@@ -17,8 +17,8 @@ function renderMatrix(group) {
 
     // 1. 渲染主元音本体行
     html += `<tr class="lmz-main-row">`;
-    // 主元音格：如果有滑音，使用 rowspan 合并行，且用 .lmz-latin 包裹以显示蓝色字体
-    html += `<th class="lmz-matrix-rowhead" rowspan="${totalRows}"><span class="lmz-latin">${rg.main.vowel}</span></th>`;
+    // 主元音格：如果有滑音，使用 rowspan 合并行，并用 .lmz-ipa 包裹以显示正确的音标字体
+    html += `<th class="lmz-matrix-rowhead" rowspan="${totalRows}"><span class="lmz-ipa">${rg.main.vowel}</span></th>`;
     
     // 韵尾部分
     rg.main.cells.forEach(cell => {
@@ -29,11 +29,9 @@ function renderMatrix(group) {
     // 2. 渲染滑音行
     glides.forEach((g, idx) => {
       html += `<tr class="lmz-glide-row">`;
-      // 第一个 td 被主元音 rowspan 占用了，所以这里直接从韵尾开始渲染
+      // 第一个 td 被主元音 rowspan 占用了，这里直接渲染后面的韵尾
       
       g.cells.forEach(cell => {
-        // 如果格子有内容，正常渲染；如果是第一个格（Ø列）且为空，也可以正常渲染空白
-        // 这里为了区分滑音，可以稍微给个不一样的处理，但结构上不用动
         html += `<td>${cell ? formatCellContent(cell) : '<div class="lmz-empty"></div>'}</td>`;
       });
       html += `</tr>`;
@@ -42,7 +40,7 @@ function renderMatrix(group) {
   
   html += `</tbody></table></div></div>`;
 
-  // 移动卡片 (移动端)
+  // 移动卡片
   html += `<div class="lmz-matrix-mobile">`;
   group.rowGroups.forEach(rg => {
     html += `<div class="lmz-mobile-card"><div class="lmz-mobile-card-title">${rg.main.vowel}</div>`;
