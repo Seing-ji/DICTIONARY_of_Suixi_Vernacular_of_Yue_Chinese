@@ -15,7 +15,8 @@
 <style>
     @font-face {
         font-family: "Be Vietnam Pro";
-        src: url("/DICTIONARY_of_Suixi_Vernacular_of_Yue_Chinese/fonts/be-vietnam-pro-latin-ext-400-normal.woff2") format("woff2");
+        /* 请确保这里的路径和你的实际文件位置一致 */
+        src: url("fonts/BeVietnamPro-Regular.ttf") format("truetype");
         font-weight: 400; font-style: normal; font-display: swap;
     }
     :root {
@@ -31,12 +32,17 @@
         --sidebar-width: 240px;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    /* ===== 核心：全局中英文字体自动回退 ===== */
     body {
         background-color: var(--background-color); color: var(--text-color);
         line-height: 1.5; padding: 12px;
-        font-family: "Fangsong", "仿宋", sans-serif; font-size: 1em;
+        /* 优先使用仿宋，遇到仿宋没有的拉丁字母自动回退到 Be Vietnam Pro */
+        font-family: "Fangsong", "仿宋", "Be Vietnam Pro", "Times New Roman", Times, serif;
+        font-size: 1em;
         scroll-behavior: smooth;
     }
+    
     .app-layout {
         max-width: 1240px; margin: 0 auto;
         display: flex; gap: 16px; align-items: flex-start;
@@ -87,7 +93,6 @@
         font-size: 1.05rem;
         opacity: 0.9;
         margin-top: 4px;
-        font-family: "Be Vietnam Pro", "Times New Roman", Times, serif, "Fangsong", "仿宋", sans-serif;
         letter-spacing: 1px;
         color: white;
     }
@@ -137,9 +142,9 @@
         font-size: 1rem; min-width: 180px; background: white; cursor: pointer;
         box-shadow: 0 1px 3px rgba(0,0,0,0.1); height: 44px; font-family: inherit;
     }
-    .lmz-input-mode, .vocab-lmz-mode {
-        font-family: "Be Vietnam Pro", "Times New Roman", Times, serif !important;
-    }
+    
+    /* 强制查字查词里的拉丁字符使用专有字体 */
+    .lmz-input-mode, .vocab-lmz-mode,
     .lmz-value, .example-lmz {
         font-family: "Be Vietnam Pro", "Times New Roman", Times, serif !important;
         font-weight: 400 !important;
@@ -226,10 +231,6 @@
     footer {
         text-align: center; padding: 18px; font-size: 1.05rem; color: #666;
         border-top: 1px solid var(--border-color); background: #f9fafc;
-    }
-    footer .latin {
-        font-family: "Be Vietnam Pro", "Times New Roman", Times, serif !important;
-        font-weight: 400;
     }
     
     /* ===== 悬浮按钮（返回顶部 + 手机端菜单） ===== */
@@ -349,58 +350,52 @@
         cursor: pointer; border: 2px solid white; box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     }
 
-    /* ===== LMZ 声韵调渲染 ===== */
+    /* ===== LMZ 声韵调渲染（修复字体、居中、颜色） ===== */
     .lmz-group { margin-bottom: 28px; }
     .lmz-group-title { font-size: 1.25rem; color: var(--primary-color); margin-bottom: 12px; }
-    .lmz-ipa { font-family: "Be Vietnam Pro", "Times New Roman", serif; font-size: 0.85em; color: #888; }
+    .lmz-ipa { font-size: 0.85em; color: #888; }
+    
     .lmz-grid { display: grid; grid-template-columns: repeat(var(--grid-cols, 4), 1fr); gap: 8px; }
     .lmz-grid-cell { border: 1px solid var(--border-color); border-radius: 6px; padding: 10px; text-align: center; background: white; }
-    .lmz-grid-symbol { font-family: "Be Vietnam Pro", "Times New Roman", serif; font-size: 1.05rem; font-weight: 600; color: var(--primary-color); }
+    .lmz-grid-symbol { font-size: 1.05rem; font-weight: 600; color: var(--primary-color); }
     .lmz-grid-example { font-size: 0.95rem; margin-top: 4px; }
+    
     .lmz-matrix-desktop { display: block; }
     .lmz-matrix-mobile { display: none; }
     .lmz-matrix-scroll { overflow-x: auto; border: 1px solid var(--border-color); border-radius: 6px; }
     .lmz-matrix-table { border-collapse: collapse; width: 100%; min-width: 720px; }
     .lmz-matrix-table th, .lmz-matrix-table td { border: 1px solid var(--border-color); padding: 8px; text-align: center; vertical-align: middle; }
-    .lmz-matrix-table thead th { background: #f0f4fa; position: sticky; top: 0; font-family: "Be Vietnam Pro", serif; }
-    .lmz-matrix-rowhead { background: #f7f9fc; font-family: "Be Vietnam Pro", serif; white-space: nowrap; position: sticky; left: 0; z-index: 1; }
-    .lmz-main-row     
-    .lmz-matrix-rowhead {
-        color: var(--primary-color) !important;
-        font-weight: 600;
-    }
-    .lmz-glide-row { background: #fafbfd; }
+    .lmz-matrix-table thead th { background: #f0f4fa; position: sticky; top: 0; }
+    .lmz-matrix-rowhead { background: #f7f9fc; white-space: nowrap; position: sticky; left: 0; z-index: 1; color: var(--primary-color); font-weight: 600; }
+    
+    /* 取消滑音标灰，恢复普通颜色 */
+    .lmz-glide-row { background: transparent; }
     .lmz-glide-tag { display: inline-block; font-size: 0.7rem; background: #e8eef7; color: #6b8cbc; border-radius: 4px; padding: 1px 6px; margin-right: 4px; }
     .lmz-cell-text { font-size: 1rem; line-height: 1.3; }
     .lmz-empty { background: #fcfcfc; }
+    
     .lmz-mobile-card { border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; margin-bottom: 12px; background: white; }
-    .lmz-mobile-card-title { font-family: "Be Vietnam Pro", serif; font-weight: 600; color: var(--primary-color); margin-bottom: 8px; }
+    .lmz-mobile-card-title { font-weight: 600; color: var(--primary-color); margin-bottom: 8px; }
     .lmz-mobile-cells { display: flex; flex-direction: column; gap: 4px; }
     .lmz-mobile-cell { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
-    .lmz-mobile-tail { font-family: "Be Vietnam Pro", serif; font-size: 0.8rem; color: #888; min-width: 48px; }
+    .lmz-mobile-tail { font-size: 0.8rem; color: #888; min-width: 48px; }
     .lmz-mobile-glide { margin-top: 8px; padding-left: 12px; border-left: 3px solid #e8eef7; }
+    
+    /* 声调表格居中 + 特定列变蓝 */
     .lmz-list-scroll { overflow-x: auto; border: 1px solid var(--border-color); border-radius: 6px; }
-    .lmz-list-table { border-collapse: collapse; width: 100%; }
-    .lmz-list-table th, 
-    .lmz-list-table td {
-        text-align: center !important; /* 强制居中 */
-        vertical-align: middle !important;
-    }
+    .lmz-list-table { border-collapse: collapse; width: 100%; display: table !important; }
+    .lmz-list-table th, .lmz-list-table td { border: 1px solid var(--border-color); padding: 8px 12px; text-align: center; vertical-align: middle; }
     .lmz-list-table thead th { background: #f0f4fa; }
-        .lmz-list-table td:nth-child(2),
-    .lmz-list-table td:nth-child(3) {
-        color: var(--primary-color) !important;
-        font-weight: 500;
-    }
+    .lmz-list-table td:nth-child(2), .lmz-list-table td:nth-child(3) { color: var(--primary-color); font-weight: 500; }
     
     /* 阅读区 */
     .reading-item { border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 18px; overflow: hidden; background: white; }
     .reading-item-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: #f7f9fc; border-bottom: 1px solid var(--border-color); }
     .reading-title { font-size: 1.08rem; font-weight: 600; }
-    .reading-type-tag { font-size: 0.75rem; background: var(--primary-color); color: white; border-radius: 4px; padding: 2px 8px; font-family: "Be Vietnam Pro", serif; }
+    .reading-type-tag { font-size: 0.75rem; background: var(--primary-color); color: white; border-radius: 4px; padding: 2px 8px; }
     .reading-desc { padding: 8px 16px 0; color: #666; font-size: 0.9rem; }
     .reading-content { padding: 12px 16px; }
-    .reading-txt { white-space: pre-wrap; word-break: break-word; font-family: inherit; font-size: 1rem; line-height: 1.6; margin: 0; }
+    .reading-txt { white-space: pre-wrap; word-break: break-word; font-size: 1rem; line-height: 1.6; margin: 0; }
     .reading-pdf { width: 100%; height: 70vh; border: 1px solid var(--border-color); border-radius: 4px; }
     .reading-csv-scroll { overflow-x: auto; }
     .reading-csv-table { border-collapse: collapse; width: 100%; min-width: 480px; }
@@ -414,36 +409,24 @@
     @media (max-width: 900px) {
         body { padding: 8px; }
         .app-layout { flex-direction: column; gap: 12px; }
-        
-        /* 悬浮菜单按钮显示 */
         .mobile-menu-btn { display: flex; }
         
-        /* 侧边栏变成从右边滑出的抽屉 */
         .side-nav {
-            position: fixed; top: 0; right: -100%; /* 默认在屏幕外 */
+            position: fixed; top: 0; right: -100%;
             width: 280px; height: 100vh; max-height: 100vh;
             background: white; z-index: 1010;
             flex-direction: column; border-radius: 0;
             transition: right 0.3s ease-in-out;
-            overflow-y: auto;
-            box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+            overflow-y: auto; box-shadow: -2px 0 10px rgba(0,0,0,0.1);
         }
-        .side-nav.open {
-            right: 0; /* 展开时拉回视野 */
-        }
-        
-        /* 抽屉里保留品牌区 */
+        .side-nav.open { right: 0; }
         .side-nav-brand { display: flex; }
         .side-nav-links { flex-direction: column; padding: 10px; gap: 4px; width: 100%; flex: none; }
         .side-nav-btn { justify-content: flex-start; padding: 12px 14px; font-size: 1.02rem; }
         .side-nav-btn .nav-icon { display: inline-block; }
         .side-nav-status { border-top: 1px solid var(--border-color); background: #fafbfd; width: 100%; }
         .side-nav-status .data-status-container { max-height: none; }
-        
-        /* 调整返回顶部按钮的位置（在菜单按钮上方） */
-        .scroll-to-top {
-            bottom: 80px; right: 20px; width: 48px; height: 48px;
-        }
+        .scroll-to-top { bottom: 80px; right: 20px; width: 48px; height: 48px; }
     }
     
     @media (max-width: 768px) {
@@ -459,22 +442,12 @@
         .search-mode { flex-direction: column; }
         .mode-btn { padding: 11px 12px; font-size: 0.98rem; }
         .search-options { gap: 10px; }
-        .category-filter { 
-            display: flex; 
-            align-items: center; 
-            width: 100%; 
-            gap: 8px; 
-        }
-        .category-filter label {
-            white-space: nowrap; /* 强制“分类筛选”四个字不换行 */
-            flex-shrink: 0;      /* 保护标签不被下拉框挤压 */
-        }
-        .category-select { 
-            flex: 1;             /* 自适应占据剩余空间 */
-            max-width: 220px;    /* 限制最大宽度，让它变短 */
-            min-width: 0; 
-            width: auto;         /* 取消强行 100% 宽度 */
-        }
+        
+        /* 修复手机端分类筛选换行和宽度 */
+        .category-filter { display: flex; align-items: center; width: 100%; gap: 8px; }
+        .category-filter label { white-space: nowrap; flex-shrink: 0; }
+        .category-select { flex: 1; max-width: 220px; min-width: 0; width: auto; }
+        
         .results-section { padding: 16px 14px; }
         .results-header { flex-direction: column; align-items: flex-start; gap: 6px; }
         .result-item { padding: 14px; }
@@ -488,13 +461,9 @@
 </style>
 </head>
 <body>
-<!-- 原有的返回顶部按钮 -->
+<!-- 悬浮按钮和遮罩 -->
 <button class="scroll-to-top" id="scroll-to-top" title="返回顶部">↑</button>
-
-<!-- 新增：手机端抽屉遮罩 -->
 <div class="mobile-overlay" id="mobile-overlay"></div>
-
-<!-- 新增：手机端悬浮菜单按钮 -->
 <button class="mobile-menu-btn" id="mobile-menu-btn" title="打开菜单">☰</button>
 
 <div class="app-layout">
@@ -539,7 +508,6 @@
                         <button class="mode-btn" data-mode="vocab-word">詞條查釋義</button>
                         <button class="mode-btn" data-mode="definition">釋義反查</button>
                     </div>
-                    <!-- 词条搜索框（LMZ / 词条） -->
                     <div id="vocab-main-search">
                         <div class="search-box">
                             <input type="text" id="vocab-search-input" class="search-input" placeholder="請輸入LMZ或詞條……">
@@ -556,7 +524,6 @@
                             </div>
                         </div>
                     </div>
-                    <!-- 释义搜索框（仅在 definition 子模式显示） -->
                     <div id="definition-search-group" style="display:none;">
                         <div class="search-box">
                             <input type="text" id="definition-search-input" class="search-input" placeholder="請輸入釋義關鍵詞……">
@@ -732,7 +699,6 @@ const scrollToTopButton = document.getElementById('scroll-to-top');
 const vocabMainSearch = document.getElementById('vocab-main-search');
 const definitionSearchGroup = document.getElementById('definition-search-group');
 
-// 手机端菜单抽屉逻辑
 const mobileMenuBtn = document.getElementById('mobile-menu-btn');
 const mobileOverlay = document.getElementById('mobile-overlay');
 const sideNav = document.getElementById('side-nav');
@@ -848,10 +814,7 @@ async function loadAllData() {
 function setupEventListeners() {
     sideNavButtons.forEach(btn => btn.addEventListener('click', () => {
         switchPanel(btn.dataset.panel);
-        // 手机端点击导航后关闭抽屉
-        if (window.innerWidth <= 900) {
-            closeMobileMenu();
-        }
+        if (window.innerWidth <= 900) closeMobileMenu();
     }));
 
     document.querySelectorAll('#character-search-section .mode-btn').forEach(btn => btn.addEventListener('click', function () {
@@ -905,7 +868,6 @@ function setupEventListeners() {
     });
     scrollToTopButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-    // 手机端菜单按钮事件
     if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMobileMenu);
     if (mobileOverlay) mobileOverlay.addEventListener('click', closeMobileMenu);
 }
@@ -1181,18 +1143,6 @@ if ('serviceWorker' in navigator) {
             .catch(e => console.log('SW 注册失败：', e));
     });
 }
-    /* 1. 让容器支持中英字体自动回退 */
-    #panel-romanization, #panel-reading, #panel-intro,
-    #romanization-container, #reading-container, #intro-container {
-        font-family: "Be Vietnam Pro", "Fangsong", "仿宋", "Times New Roman", Times, serif !important;
-    }
-
-    /* 2. 强制表格内所有单元格的拉丁字母使用字体（非常暴力，连嵌套的 <b>、<span> 都不放过） */
-    .lmz-matrix-table *, 
-    .lmz-list-table *, 
-    .lmz-grid-cell * {
-        font-family: "Be Vietnam Pro", "Fangsong", "仿宋", serif !important;
-    }
 </script>
 </body>
 </html>
