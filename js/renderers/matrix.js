@@ -5,40 +5,60 @@ function renderMatrix(group) {
 
   // 桌面表格
   html += `<div class="lmz-matrix-desktop"><div class="lmz-matrix-scroll"><table class="lmz-matrix-table">`;
-  html += `<thead><tr><th class="lmz-matrix-rowhead">${group.rowHeaderLabel || ''}</th>`;
+  html += `<thead><tr><th class="lmz-matrix-rowhead">${group.rowHeaderLabel || ''}</th><th>滑音</th>`;
   cols.forEach(c => { html += `<th>${c}</th>`; });
   html += `</tr></thead><tbody>`;
+  
   group.rowGroups.forEach(rg => {
-    html += renderMatrixRow(rg.main, false);
-    (rg.glides || []).forEach(g => { html += renderMatrixRow(g, true); });
+    const glides = rg.glides || [];
+    const glideCount = glides.length;
+    // 总行数 = 1行主元音本体 + n行滑音
+    const totalRows = 1 + glideCount;
+
+    // 1. 渲染主元音本体行
+    // 第一列主元音：跨 totalRows 行
+    // 第二列滑音标志：留空，不跨行（占1行）
+    html += `<tr class="lmz-main-row">`;
+    html += `<th class="lmz-matrix-rowhead" rowspan="${totalRows}">${rg.main.vowel}</th>`;
+    html += `<td class="lmz-glide-tag-cell"></td>`;
+    rg.main.cells.forEach(cell => {
+      html += `<td>${cell ? formatCellContent(cell) : '<div class="lmz-empty"></div>'}</td>`;
+    });
+    html += `</tr>`;
+
+    // 2. 渲染滑音行
+    glides.forEach((g, idx) => {
+      html += `<tr class="lmz-glide-row">`;
+      // 第一列主元音：已经被上方跨行占用了，这里不能再写 <td>，直接跳过！
+      
+      // 第二列滑音标志：如果是第一条滑音，则跨 glideCount 行；如果是后续滑音，直接跳过！
+      if (idx === 0) {
+        html += `<td class="lmz-glide-tag-cell" rowspan="${glideCount}">滑音</td>`;
+      }
+      
+      // 后面的韵尾格子
+      g.cells.forEach(cell => {
+        html += `<td>${cell ? formatCellContent(cell) : '<div class="lmz-empty"></div>'}</td>`;
+      });
+      html += `</tr>`;
+    });
   });
+  
   html += `</tbody></table></div></div>`;
 
-  // 移动卡片
+  // 移动卡片 (移动端不需要行合并，保持堆叠)
   html += `<div class="lmz-matrix-mobile">`;
   group.rowGroups.forEach(rg => {
     html += `<div class="lmz-mobile-card"><div class="lmz-mobile-card-title">${rg.main.vowel}</div>`;
     html += renderMatrixMobileCells(rg.main.cells, cols);
     (rg.glides || []).forEach(g => {
-      html += `<div class="lmz-mobile-glide">`;
+      html += `<div class="lmz-mobile-glide"><span class="lmz-glide-tag">滑音</span>`;
       html += renderMatrixMobileCells(g.cells, cols);
       html += `</div>`;
     });
     html += `</div>`;
   });
   html += `</div></div>`;
-  return html;
-}
-
-function renderMatrixRow(row, isGlide) {
-  let html = `<tr class="${isGlide ? 'lmz-glide-row' : 'lmz-main-row'}">`;
-  // 这里不再显示“滑音”两个字，如果是滑音行直接留空
-  html += `<th class="lmz-matrix-rowhead">${isGlide ? '' : row.vowel}</th>`;
-  row.cells.forEach(cell => {
-    if (!cell) { html += `<td class="lmz-empty"></td>`; return; }
-    html += `<td>${formatCellContent(cell)}</td>`;
-  });
-  html += `</tr>`;
   return html;
 }
 
@@ -52,11 +72,11 @@ function renderMatrixMobileCells(cells, colHeaders) {
   return html;
 }
 
-/* 完美拆分拉丁字符和中文 */
+/* 完美拆分拉丁字符和中文（修复上标错位） */
 function splitTextAndLatin(text) {
   if (!text) return '';
   let result = '';
-  const regex = /(\p{Script=Han}+)|(\p{L}+)|(<br>)/gu;
+  const regex = /(\p{Script=Han}+)|([^\p{Script=Han}<]+)|(<br>)/gu;
   let match;
   let lastIndex = 0;
   while ((match = regex.exec(text)) !== null) {
