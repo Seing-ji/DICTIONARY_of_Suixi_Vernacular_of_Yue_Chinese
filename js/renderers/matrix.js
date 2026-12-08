@@ -1,29 +1,28 @@
 /* 韵母 matrix 渲染器 */
 function renderMatrix(group) {
-  const cols = group.colHeaders; // 7个韵尾列
+  const cols = group.colHeaders;
   let html = `<div class="lmz-group"><h3 class="lmz-group-title">${group.title}</h3>`;
 
   // 桌面表格
   html += `<div class="lmz-matrix-desktop"><div class="lmz-matrix-scroll"><table class="lmz-matrix-table">`;
   
-  // 表头：一共 1 + 7 = 8 列
+  // 表头
   html += `<thead><tr>`;
-  html += `<th class="lmz-matrix-rowhead">${group.rowHeaderLabel || '主要元音'}</th>`;
-  cols.forEach(c => { html += `<th>${c}</th>`; });
+  html += `<th class="lmz-matrix-rowhead" style="width: 15%;">${group.rowHeaderLabel || '主要元音'}</th>`;
+  cols.forEach(c => { html += `<th style="width: 12.14%;">${c}</th>`; });
   html += `</tr></thead><tbody>`;
   
   group.rowGroups.forEach(rg => {
     const glides = rg.glides || [];
-    const glideCount = glides.length;
-    const totalRows = 1 + glideCount;
+    const totalRows = 1 + glides.length;
 
     // 1. 渲染主元音本体行
     html += `<tr class="lmz-main-row">`;
-    // 第一列：主元音（跨行合并）
+    // 第 1 列：主元音（跨行合并）
     html += `<th class="lmz-matrix-rowhead" rowspan="${totalRows}"><span class="lmz-ipa">${rg.main.vowel}</span></th>`;
     
-    // 第2到8列：7个韵尾（强制循环7次，为空也输出空td，杜绝错位）
-    for (let i = 0; i < cols.length; i++) {
+    // 核心修复：跳过 cells 的第 0 个元素，只遍历后面的 7 个韵尾
+    for (let i = 1; i <= cols.length; i++) {
         const cell = rg.main.cells[i];
         html += `<td>${cell ? formatCellContent(cell) : '<div class="lmz-empty"></div>'}</td>`;
     }
@@ -32,11 +31,14 @@ function renderMatrix(group) {
     // 2. 渲染滑音行
     glides.forEach((g) => {
       html += `<tr class="lmz-glide-row">`;
-      // 注意：这里千万不要输出第一列的主元音了！因为上面用了 rowspan 已经霸占了！
       
-      // 直接循环 7 次输出 7 个韵尾
-      for (let i = 0; i < cols.length; i++) {
-        const cell = g.cells[i];
+      // 核心修复：同样跳过第 0 个元素，只遍历后面的 7 个韵尾
+      for (let i = 1; i <= cols.length; i++) {
+        let cell = g.cells[i];
+        // 如果第 1 个格子（i=1）写的是“滑音”两个字，把它清空，防止错位
+        if (cell && cell.text === '滑音') {
+            cell = null; 
+        }
         html += `<td>${cell ? formatCellContent(cell) : '<div class="lmz-empty"></div>'}</td>`;
       }
       html += `</tr>`;
@@ -49,6 +51,7 @@ function renderMatrix(group) {
   html += `<div class="lmz-matrix-mobile">`;
   group.rowGroups.forEach(rg => {
     html += `<div class="lmz-mobile-card"><div class="lmz-mobile-card-title">${rg.main.vowel}</div>`;
+    // 移动端也要跳过第 0 个元素
     html += renderMatrixMobileCells(rg.main.cells, cols);
     (rg.glides || []).forEach(g => {
       html += `<div class="lmz-mobile-glide"><span class="lmz-glide-tag">滑音</span>`;
@@ -63,11 +66,12 @@ function renderMatrix(group) {
 
 function renderMatrixMobileCells(cells, colHeaders) {
   let html = `<div class="lmz-mobile-cells">`;
-  colHeaders.forEach((col, i) => {
-    const cell = cells[i];
-    if (!cell) return;
-    html += `<div class="lmz-mobile-cell"><span class="lmz-mobile-tail">${col}</span>${formatCellContent(cell)}</div>`;
-  });
+  // 移动端也是从索引 1 开始遍历
+  for (let i = 1; i <= colHeaders.length; i++) {
+    let cell = cells[i];
+    if (!cell || cell.text === '滑音') continue;
+    html += `<div class="lmz-mobile-cell"><span class="lmz-mobile-tail">${colHeaders[i-1]}</span>${formatCellContent(cell)}</div>`;
+  }
   html += `</div>`;
   return html;
 }
