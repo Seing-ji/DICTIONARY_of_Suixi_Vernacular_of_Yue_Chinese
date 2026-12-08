@@ -20,7 +20,7 @@ function renderMatrix(group) {
     html += `<div class="lmz-mobile-card"><div class="lmz-mobile-card-title">${rg.main.vowel}</div>`;
     html += renderMatrixMobileCells(rg.main.cells, cols);
     (rg.glides || []).forEach(g => {
-      html += `<div class="lmz-mobile-glide"><span class="lmz-glide-tag">滑音</span>`;
+      html += `<div class="lmz-mobile-glide">`;
       html += renderMatrixMobileCells(g.cells, cols);
       html += `</div>`;
     });
@@ -32,7 +32,8 @@ function renderMatrix(group) {
 
 function renderMatrixRow(row, isGlide) {
   let html = `<tr class="${isGlide ? 'lmz-glide-row' : 'lmz-main-row'}">`;
-  html += `<th class="lmz-matrix-rowhead">${isGlide ? '<span class="lmz-glide-tag">滑音</span>' : row.vowel}</th>`;
+  // 这里不再显示“滑音”两个字，如果是滑音行直接留空
+  html += `<th class="lmz-matrix-rowhead">${isGlide ? '' : row.vowel}</th>`;
   row.cells.forEach(cell => {
     if (!cell) { html += `<td class="lmz-empty"></td>`; return; }
     html += `<td>${formatCellContent(cell)}</td>`;
@@ -51,32 +52,24 @@ function renderMatrixMobileCells(cells, colHeaders) {
   return html;
 }
 
-/* 万能中英文字符拆分函数 */
+/* 完美拆分拉丁字符和中文 */
 function splitTextAndLatin(text) {
   if (!text) return '';
   let result = '';
-  // 正则解释：
-  // \p{Script=Han} 匹配所有汉字
-  // \p{L} 匹配所有语言的所有字母（包括带声调符号的拉丁字母、越南国语字）
-  // <br> 单独处理
   const regex = /(\p{Script=Han}+)|(\p{L}+)|(<br>)/gu;
-  
   let match;
   let lastIndex = 0;
   while ((match = regex.exec(text)) !== null) {
-    // 处理匹配前的标点符号（空格、斜杠、竖线等）
     if (match.index > lastIndex) {
       result += text.slice(lastIndex, match.index);
     }
-    
-    if (match[1]) { // 匹配到汉字
+    if (match[1]) {
       result += `<span class="lmz-chinese">${match[1]}</span>`;
-    } else if (match[2]) { // 匹配到拉丁/国语字
+    } else if (match[2]) {
       result += `<span class="lmz-latin">${match[2]}</span>`;
-    } else if (match[3]) { // 匹配到 <br>
+    } else if (match[3]) {
       result += match[3];
     }
-    
     lastIndex = regex.lastIndex;
   }
   if (lastIndex < text.length) {
