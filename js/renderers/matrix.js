@@ -3,7 +3,6 @@ function renderMatrix(group) {
   const cols = group.colHeaders;
   let html = `<div class="lmz-group"><h3 class="lmz-group-title">${group.title}</h3>`;
 
-  // 桌面表格
   html += `<div class="lmz-matrix-desktop"><div class="lmz-matrix-scroll"><table class="lmz-matrix-table">`;
   
   // 表头
@@ -16,39 +15,30 @@ function renderMatrix(group) {
     const glides = rg.glides || [];
     const totalRows = 1 + glides.length;
 
-    // 1. 渲染主元音本体行
+    // 1. 主元音本体
     html += `<tr class="lmz-main-row">`;
-    // 第 1 列：主元音（跨行合并）
     html += `<th class="lmz-matrix-rowhead" rowspan="${totalRows}"><span class="lmz-ipa">${rg.main.vowel}</span></th>`;
     
-    // 核心修复：因为 JSON 的第 0 位是 null，真实数据从第 1 位开始。
-    // 所以我们要提取索引 1 到 7，正好是 7 列！
-    for (let i = 1; i <= 7; i++) {
-        const cell = rg.main.cells[i];
+    // 因为现在 JSON 的 cells 刚好是 7 列，直接从 0 遍历到 6
+    rg.main.cells.forEach(cell => {
         html += `<td>${cell ? formatCellContent(cell) : '<div class="lmz-empty"></div>'}</td>`;
-    }
+    });
     html += `</tr>`;
 
-    // 2. 渲染滑音行
+    // 2. 滑音行
     glides.forEach((g) => {
       html += `<tr class="lmz-glide-row">`;
-      
-      // 核心修复：同样提取索引 1 到 7
-      for (let i = 1; i <= 7; i++) {
-        let cell = g.cells[i];
-        // 如果第 1 个格子（i=1）写的是“滑音”两个字，把它清空
-        if (cell && cell.text === '滑音') {
-            cell = null; 
-        }
-        html += `<td>${cell ? formatCellContent(cell) : '<div class="lmz-empty"></div>'}</td>`;
-      }
+      g.cells.forEach(cell => {
+        const showCell = (cell && cell.text === '滑音') ? null : cell;
+        html += `<td>${showCell ? formatCellContent(showCell) : '<div class="lmz-empty"></div>'}</td>`;
+      });
       html += `</tr>`;
     });
   });
   
   html += `</tbody></table></div></div>`;
 
-  // 移动卡片
+  // 移动端
   html += `<div class="lmz-matrix-mobile">`;
   group.rowGroups.forEach(rg => {
     html += `<div class="lmz-mobile-card"><div class="lmz-mobile-card-title">${rg.main.vowel}</div>`;
@@ -66,12 +56,10 @@ function renderMatrix(group) {
 
 function renderMatrixMobileCells(cells, colHeaders) {
   let html = `<div class="lmz-mobile-cells">`;
-  // 移动端同样从索引 1 取到 7
-  for (let i = 1; i <= 7; i++) {
-    let cell = cells[i];
-    if (!cell || cell.text === '滑音') continue;
-    html += `<div class="lmz-mobile-cell"><span class="lmz-mobile-tail">${colHeaders[i-1]}</span>${formatCellContent(cell)}</div>`;
-  }
+  cells.forEach((cell, i) => {
+    if (!cell || cell.text === '滑音') return;
+    html += `<div class="lmz-mobile-cell"><span class="lmz-mobile-tail">${colHeaders[i]}</span>${formatCellContent(cell)}</div>`;
+  });
   html += `</div>`;
   return html;
 }
@@ -84,29 +72,18 @@ function splitTextAndLatin(text) {
   let match;
   let lastIndex = 0;
   while ((match = regex.exec(text)) !== null) {
-    if (match.index > lastIndex) {
-      result += text.slice(lastIndex, match.index);
-    }
-    if (match[1]) {
-      result += `<span class="lmz-chinese">${match[1]}</span>`;
-    } else if (match[2]) {
-      result += `<span class="lmz-latin">${match[2]}</span>`;
-    } else if (match[3]) {
-      result += match[3];
-    }
+    if (match.index > lastIndex) result += text.slice(lastIndex, match.index);
+    if (match[1]) result += `<span class="lmz-chinese">${match[1]}</span>`;
+    else if (match[2]) result += `<span class="lmz-latin">${match[2]}</span>`;
+    else if (match[3]) result += match[3];
     lastIndex = regex.lastIndex;
   }
-  if (lastIndex < text.length) {
-    result += text.slice(lastIndex);
-  }
+  if (lastIndex < text.length) result += text.slice(lastIndex);
   return result;
 }
 
 function formatCellContent(cell) {
-    let textHtml = '';
-    if (cell.text) {
-        textHtml = splitTextAndLatin(cell.text);
-    }
+    let textHtml = cell.text ? splitTextAndLatin(cell.text) : '';
     let ipaHtml = cell.ipa ? `<span class="lmz-ipa">${cell.ipa}</span>` : '';
     return `<div class="lmz-cell-text">${textHtml}</div>${ipaHtml}`;
 }
