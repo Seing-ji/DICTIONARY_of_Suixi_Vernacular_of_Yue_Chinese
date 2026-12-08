@@ -9,21 +9,17 @@ function renderList(group) {
     html += `<tr>`;
     row.forEach((cell, index) => {
         if (index === 1) {
-            // 第2列：調類（如 陰平），保持中文深色
-            html += `<td class="lmz-list-chinese">${cell}</td>`;
-        } else if (index === 2) {
-            // 第3列：調值（如 55），变成蓝色
-            html += `<td><span class="lmz-list-latin">${cell}</span></td>`;
+            // 第2列：調類（如 陰平）
+            html += `<td>${cell}</td>`;
         } else if (index === 3) {
-            // 第4列：用例（如 a｜啊），调用拆分函数，把字母挑出来变蓝，汉字保持深色
-            // 注意：这里需要复用 matrix.js 里的 splitTextAndLatin 函数
+            // 第4列：用例，使用拆分函数，带声调的字母也会变蓝
             if (typeof splitTextAndLatin === 'function') {
                 html += `<td>${splitTextAndLatin(cell)}</td>`;
             } else {
                 html += `<td>${cell}</td>`;
             }
         } else {
-            // 第1列：序号（如 1）
+            // 第1列：序号，第3列：调值（不变蓝）
             html += `<td>${cell}</td>`;
         }
     });
