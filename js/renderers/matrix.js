@@ -1,4 +1,4 @@
-/* 韻母 matrix 渲染器：桌面表格 / 移动卡片 */
+/* 韵母 matrix 渲染器 */
 function renderMatrix(group) {
   const cols = group.colHeaders;
   let html = `<div class="lmz-group"><h3 class="lmz-group-title">${group.title}</h3>`;
@@ -32,9 +32,11 @@ function renderMatrix(group) {
 
 function renderMatrixRow(row, isGlide) {
   let html = `<tr class="${isGlide ? 'lmz-glide-row' : 'lmz-main-row'}">`;
+  // 行头（主要元音）我们已经在 CSS 设置了蓝色，这里确保字体包裹
   html += `<th class="lmz-matrix-rowhead">${isGlide ? '<span class="lmz-glide-tag">滑音</span>' : row.vowel}</th>`;
   row.cells.forEach(cell => {
     if (!cell) { html += `<td class="lmz-empty"></td>`; return; }
+    // 用 .lmz-cell-text 包裹，确保 CSS 能强制替换字体
     html += `<td><div class="lmz-cell-text">${cell.text}</div><div class="lmz-ipa">${cell.ipa}</div></td>`;
   });
   html += `</tr>`;
