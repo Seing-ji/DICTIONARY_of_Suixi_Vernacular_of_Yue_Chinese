@@ -48,7 +48,7 @@
         box-shadow: var(--shadow); overflow: hidden;
     }
     
-    /* ===== 主内容区顶部 Header (薪典风格) ===== */
+    /* ===== 主内容区顶部 Header ===== */
     .site-header {
         background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
         color: white; 
@@ -232,7 +232,7 @@
         font-weight: 400;
     }
     
-    /* 返回顶部 */
+    /* ===== 悬浮按钮（返回顶部 + 手机端菜单） ===== */
     .scroll-to-top {
         position: fixed; bottom: 30px; right: 30px; width: 48px; height: 48px;
         background: var(--primary-color); color: white; border: none; border-radius: 50%;
@@ -243,6 +243,23 @@
     }
     .scroll-to-top.visible { opacity: 1; visibility: visible; }
     .scroll-to-top:hover { background: var(--secondary-color); transform: translateY(-3px); }
+
+    .mobile-menu-btn {
+        display: none; /* 桌面端隐藏 */
+        position: fixed; bottom: 20px; right: 20px;
+        width: 48px; height: 48px; border-radius: 50%;
+        background: var(--primary-color); color: white;
+        border: none; font-size: 1.5rem; cursor: pointer;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.2); z-index: 1000;
+        align-items: center; justify-content: center;
+    }
+    
+    .mobile-overlay {
+        display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0,0,0,0.4); z-index: 1005;
+        opacity: 0; transition: opacity 0.3s;
+    }
+    .mobile-overlay.active { display: block; opacity: 1; }
     
     /* ===== 右侧信息栏 ===== */
     .side-nav {
@@ -383,27 +400,41 @@
 
     /* ===== 响应式 ===== */
     @media (max-width: 900px) {
+        body { padding: 8px; }
         .app-layout { flex-direction: column; gap: 12px; }
+        
+        /* 悬浮菜单按钮显示 */
+        .mobile-menu-btn { display: flex; }
+        
+        /* 侧边栏变成从右边滑出的抽屉 */
         .side-nav {
-            width: 100%; position: static; align-self: auto; max-height: none;
-            flex-direction: column; padding: 0; gap: 0; border-radius: 10px;
+            position: fixed; top: 0; right: -100%; /* 默认在屏幕外 */
+            width: 280px; height: 100vh; max-height: 100vh;
+            background: white; z-index: 1010;
+            flex-direction: column; border-radius: 0;
+            transition: right 0.3s ease-in-out;
+            overflow-y: auto;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.1);
         }
-        .side-nav-brand { display: none; }
-        .side-nav-links {
-            flex-direction: row; flex-wrap: wrap; padding: 8px; gap: 6px; width: 100%;
-            flex: none; overflow: visible;
+        .side-nav.open {
+            right: 0; /* 展开时拉回视野 */
         }
-        .side-nav-btn { flex: 1; min-width: 80px; justify-content: center; padding: 10px 8px; font-size: 0.92rem; }
-        .side-nav-btn .nav-icon { display: none; }
-        .side-nav-status {
-            width: 100%; border-top: none; border-radius: 0 0 10px 10px;
-            background: white;
+        
+        /* 抽屉里保留品牌区 */
+        .side-nav-brand { display: flex; }
+        .side-nav-links { flex-direction: column; padding: 10px; gap: 4px; width: 100%; flex: none; }
+        .side-nav-btn { justify-content: flex-start; padding: 12px 14px; font-size: 1.02rem; }
+        .side-nav-btn .nav-icon { display: inline-block; }
+        .side-nav-status { border-top: 1px solid var(--border-color); background: #fafbfd; width: 100%; }
+        .side-nav-status .data-status-container { max-height: none; }
+        
+        /* 调整返回顶部按钮的位置（在菜单按钮上方） */
+        .scroll-to-top {
+            bottom: 80px; right: 20px; width: 48px; height: 48px;
         }
-        .side-nav-status .data-status-container { max-height: 80px; }
     }
     
     @media (max-width: 768px) {
-        body { padding: 8px; }
         .header-content { gap: 12px; flex-direction: column; text-align: center; }
         .header-titles { text-align: center; }
         .main-title { font-size: 2rem; }
@@ -416,33 +447,51 @@
         .search-mode { flex-direction: column; }
         .mode-btn { padding: 11px 12px; font-size: 0.98rem; }
         .search-options { gap: 10px; }
-        .category-filter { width: 100%; }
-        .category-select { width: 100%; min-width: 0; }
+        .category-filter { 
+            display: flex; 
+            align-items: center; 
+            width: 100%; 
+            gap: 8px; 
+        }
+        .category-filter label {
+            white-space: nowrap; /* 强制“分类筛选”四个字不换行 */
+            flex-shrink: 0;      /* 保护标签不被下拉框挤压 */
+        }
+        .category-select { 
+            flex: 1;             /* 自适应占据剩余空间 */
+            max-width: 220px;    /* 限制最大宽度，让它变短 */
+            min-width: 0; 
+            width: auto;         /* 取消强行 100% 宽度 */
+        }
         .results-section { padding: 16px 14px; }
         .results-header { flex-direction: column; align-items: flex-start; gap: 6px; }
         .result-item { padding: 14px; }
         .character { font-size: 2rem; }
-        .scroll-to-top { bottom: 20px; right: 20px; width: 44px; height: 44px; }
         footer { font-size: 0.95rem; }
     }
     
     @media (max-width: 480px) {
         .main-title { font-size: 1.6rem; }
-        .side-nav-btn { min-width: 64px; font-size: 0.85rem; }
     }
 </style>
 </head>
 <body>
+<!-- 原有的返回顶部按钮 -->
 <button class="scroll-to-top" id="scroll-to-top" title="返回顶部">↑</button>
+
+<!-- 新增：手机端抽屉遮罩 -->
+<div class="mobile-overlay" id="mobile-overlay"></div>
+
+<!-- 新增：手机端悬浮菜单按钮 -->
+<button class="mobile-menu-btn" id="mobile-menu-btn" title="打开菜单">☰</button>
 
 <div class="app-layout">
     <div class="main-content">
         <div class="dictionary-container">
-            <!-- 顶部 Header (薪典风格) -->
+            <!-- 顶部 Header -->
             <header class="site-header">
                 <div class="header-content">
-                    <!-- 如果线上不显示，请确保 icons 文件夹里有 icon-512.png -->
-                    <img src="/DICTIONARY_of_Suixi_Vernacular_of_Yue_Chinese/icons/icon-512.png" alt="Logo" class="header-logo" onerror="this.style.display='none'">
+                    <img src="/DICTIONARY_of_Suixi_Vernacular_of_Yue_Chinese/icons/icon-512.png" alt="Logo" class="header-logo" onerror="this.src='icons/icon-192.png'">
                     <div class="header-titles">
                         <h1 class="main-title">遂白典</h1>
                         <p class="sub-title">遂溪遂城土白話多功能音典</p>
@@ -544,7 +593,7 @@
     <!-- 右侧信息栏 -->
     <nav class="side-nav" id="side-nav">
         <div class="side-nav-brand">
-            <img src="/DICTIONARY_of_Suixi_Vernacular_of_Yue_Chinese/icons/icon-512.png" alt="Logo" onerror="this.style.display='none'">
+            <img src="/DICTIONARY_of_Suixi_Vernacular_of_Yue_Chinese/icons/icon-512.png" alt="Logo" onerror="this.src='icons/icon-192.png'">
             <div class="brand-name">遂白典</div>
         </div>
         <div class="side-nav-links">
@@ -671,6 +720,11 @@ const scrollToTopButton = document.getElementById('scroll-to-top');
 const vocabMainSearch = document.getElementById('vocab-main-search');
 const definitionSearchGroup = document.getElementById('definition-search-group');
 
+// 手机端菜单抽屉逻辑
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const mobileOverlay = document.getElementById('mobile-overlay');
+const sideNav = document.getElementById('side-nav');
+
 function updateInputFont() {
     Object.values(searchInputs).forEach(i => i.classList.remove('lmz-input-mode', 'vocab-lmz-mode'));
     if (currentMainMode === 'character' && currentSubMode === 'lmz') searchInputs.character.classList.add('lmz-input-mode');
@@ -780,7 +834,13 @@ async function loadAllData() {
 }
 
 function setupEventListeners() {
-    sideNavButtons.forEach(btn => btn.addEventListener('click', () => switchPanel(btn.dataset.panel)));
+    sideNavButtons.forEach(btn => btn.addEventListener('click', () => {
+        switchPanel(btn.dataset.panel);
+        // 手机端点击导航后关闭抽屉
+        if (window.innerWidth <= 900) {
+            closeMobileMenu();
+        }
+    }));
 
     document.querySelectorAll('#character-search-section .mode-btn').forEach(btn => btn.addEventListener('click', function () {
         document.querySelectorAll('#character-search-section .mode-btn').forEach(b => b.classList.remove('active'));
@@ -832,6 +892,19 @@ function setupEventListeners() {
         if (currentAudio) currentAudio.volume = currentVolume;
     });
     scrollToTopButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // 手机端菜单按钮事件
+    if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMobileMenu);
+    if (mobileOverlay) mobileOverlay.addEventListener('click', closeMobileMenu);
+}
+
+function openMobileMenu() {
+    sideNav.classList.add('open');
+    mobileOverlay.classList.add('active');
+}
+function closeMobileMenu() {
+    sideNav.classList.remove('open');
+    mobileOverlay.classList.remove('active');
 }
 
 function handleVolumeKeys(e) {
@@ -1097,17 +1170,5 @@ if ('serviceWorker' in navigator) {
     });
 }
 </script>
-        <script>
-            window.addEventListener('load', () => {
-                const img = new Image();
-                img.src = 'icons/icon-512.png'; 
-                img.onload = () => console.log('✅ 相对路径加载成功！');
-                img.onerror = () => {
-                    console.error('❌ 相对路径加载失败！');
-                    console.log('当前页面URL:', window.location.href);
-                    console.log('图片请求URL:', img.src);
-                };
-            });
-        </script>
 </body>
 </html>
