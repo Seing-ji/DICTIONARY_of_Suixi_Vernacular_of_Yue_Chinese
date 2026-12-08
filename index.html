@@ -529,6 +529,15 @@
     .lmz-glide-row .lmz-matrix-rowhead {
         color: var(--primary-color) !important; 
     }
+        /* 让带 rowspan 合并的格子垂直居中 */
+    .lmz-matrix-rowhead, .lmz-glide-tag-cell {
+        vertical-align: middle !important;
+        text-align: center !important;
+    }
+    /* 让表格里的列头文字居中 */
+    .lmz-matrix-table thead th {
+        text-align: center !important;
+    }
 </style>
 </head>
 <body>
