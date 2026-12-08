@@ -127,34 +127,34 @@
             "cells": [
               null,
               {
-                "text": "a家",
+                "text": "a 家",
                 "ipa": "/aː/"
               },
               {
-                "text": "ai街",
+                "text": "ai 街",
                 "ipa": "/ai/"
               },
               {
-                "text": "ao搞",
+                "text": "ao 搞",
                 "ipa": "/au/"
               },
               {
-                "text": "am站",
+                "text": "am 站",
                 "ipa": "/am/"
               },
               {
-                "text": "ang讚",
+                "text": "ang 讚",
                 "ipa": "/aŋ/"
               },
               {
-                "text": "ap雜",
+                "text": "ap 雜",
                 "ipa": "/ap/"
               }
             ]
           },
           "glides": [
             {
-              "vowel": "滑音",
+              "vowel": "",
               "cells": [
                 {
                   "text": "滑音",
@@ -166,33 +166,36 @@
                 },
                 null,
                 {
-                  "text": "jao撓",
+                  "text": "jao 撓",
                   "ipa": "/ɪau/"
                 },
                 null,
                 null,
                 {
-                  "text": "jap夾",
+                  "text": "jap 夾",
                   "ipa": "/ɪap/"
                 }
               ]
             },
             {
-              "vowel": "滑音",
+              "vowel": "",
               "cells": [
-                null,
                 {
-                  "text": "oa瓜",
+                  "text": "滑音",
+                  "ipa": ""
+                },
+                {
+                  "text": "oa 瓜",
                   "ipa": "/uaː/"
                 },
                 {
-                  "text": "oai乖",
+                  "text": "oai 乖",
                   "ipa": "/uai/"
                 },
                 null,
                 null,
                 {
-                  "text": "oang關",
+                  "text": "oang 關",
                   "ipa": "/uaŋ/"
                 },
                 null
@@ -210,30 +213,30 @@
                 "ipa": "/ɐ/"
               },
               {
-                "text": "ây雞",
+                "text": "ây 雞",
                 "ipa": "/ɐi/"
               },
               {
-                "text": "âu優",
+                "text": "âu 優",
                 "ipa": "/ɐu/"
               },
               {
-                "text": "âm斟",
+                "text": "âm 斟",
                 "ipa": "/ɐm/"
               },
               {
-                "text": "âng眞",
+                "text": "âng 眞",
                 "ipa": "/ɐŋ/"
               },
               {
-                "text": "âp汁",
+                "text": "âp 汁",
                 "ipa": "/ɐp/"
               }
             ]
           },
           "glides": [
             {
-              "vowel": "滑音",
+              "vowel": "",
               "cells": [
                 {
                   "text": "滑音",
@@ -249,35 +252,38 @@
                   "ipa": "/ɪɐu/&/ʔɪɐu/"
                 },
                 {
-                  "text": "jâm鵮",
+                  "text": "jâm 鵮",
                   "ipa": "/ɪɐm/"
                 },
                 {
-                  "text": "jâng餅",
+                  "text": "jâng 餅",
                   "ipa": "/ɪɐŋ/"
                 },
                 {
-                  "text": "jâp䑜",
+                  "text": "jâp 䑜",
                   "ipa": "/ɪɐp/"
                 }
               ]
             },
             {
-              "vowel": "滑音",
+              "vowel": "",
               "cells": [
-                null,
+                {
+                  "text": "滑音",
+                  "ipa": ""
+                },
                 {
                   "text": "uâ",
                   "ipa": "/uɐ/"
                 },
                 {
-                  "text": "uây龜",
+                  "text": "uây 龜",
                   "ipa": "/uɐi/"
                 },
                 null,
                 null,
                 {
-                  "text": "uâng君",
+                  "text": "uâng 君",
                   "ipa": "/uɐŋ/"
                 },
                 null
@@ -291,19 +297,19 @@
             "cells": [
               null,
               {
-                "text": "e靴",
+                "text": "e 靴",
                 "ipa": "/ɛ/"
               },
               {
-                "text": "ei起",
+                "text": "ei 起",
                 "ipa": "/ɛi/"
               },
               {
-                "text": "eo*",
+                "text": "eo* 翹",
                 "ipa": "/ɛu/"
               },
               {
-                "text": "em欦",
+                "text": "em 欦",
                 "ipa": "/ɛm/"
               },
               null,
@@ -312,7 +318,7 @@
           },
           "glides": [
             {
-              "vowel": "滑音",
+              "vowel": "",
               "cells": [
                 {
                   "text": "滑音",
@@ -336,9 +342,12 @@
               ]
             },
             {
-              "vowel": "滑音",
+              "vowel": "",
               "cells": [
-                null,
+                {
+                  "text": "滑音",
+                  "ipa": ""
+                },
                 {
                   "text": "oe*",
                   "ipa": "/uɛ/"
@@ -365,7 +374,7 @@
               null,
               null,
               {
-                "text": "êng升",
+                "text": "êng 升",
                 "ipa": "/ɪŋ/"
               },
               null
@@ -379,24 +388,24 @@
             "cells": [
               null,
               {
-                "text": "i書",
+                "text": "i 書",
                 "ipa": "/i/"
               },
               null,
               {
-                "text": "iu消",
+                "text": "iu 消",
                 "ipa": "/iu/"
               },
               {
-                "text": "im閃",
+                "text": "im 閃",
                 "ipa": "/im/"
               },
               {
-                "text": "ing先",
+                "text": "ing 先",
                 "ipa": "/iŋ/"
               },
               {
-                "text": "ip攝",
+                "text": "ip 攝",
                 "ipa": "/ip/"
               }
             ]
@@ -409,20 +418,20 @@
             "cells": [
               null,
               {
-                "text": "o可",
+                "text": "o 可",
                 "ipa": "/ɔ/"
               },
               {
-                "text": "oi開",
+                "text": "oi 開",
                 "ipa": "/ɔi/"
               },
               {
-                "text": "ou好",
+                "text": "ou 好",
                 "ipa": "/ou/"
               },
               null,
               {
-                "text": "ong看",
+                "text": "ong 看",
                 "ipa": "/ɔŋ/"
               },
               null
@@ -443,7 +452,7 @@
               null,
               null,
               {
-                "text": "ông風",
+                "text": "ông 風",
                 "ipa": "/ʊŋ/"
               },
               null
@@ -457,17 +466,17 @@
             "cells": [
               null,
               {
-                "text": "u湖",
+                "text": "u 湖",
                 "ipa": "/u/"
               },
               {
-                "text": "ui水",
+                "text": "ui 水",
                 "ipa": "/ui/"
               },
               null,
               null,
               {
-                "text": "ung歡",
+                "text": "ung 歡",
                 "ipa": "/uŋ/"
               },
               null
@@ -485,7 +494,7 @@
                 "ipa": "/o̞/"
               },
               {
-                "text": "ơi去",
+                "text": "ơi 去",
                 "ipa": "/o̞i/"
               },
               null,
@@ -496,27 +505,45 @@
           },
           "glides": [
             {
-              "vowel": "滑音",
+              "vowel": "",
               "cells": [
                 {
                   "text": "滑音",
                   "ipa": ""
                 },
                 {
-                  "text": "jơ*揚",
+                  "text": "jơ* 揚",
                   "ipa": "/ɪo̞/"
                 },
                 null,
                 null,
                 null,
                 {
-                  "text": "jơng姜",
+                  "text": "jơng 姜",
                   "ipa": "/ɪo̞ŋ/"
                 },
                 null
               ]
             }
           ]
+        },
+        {
+          "main": {
+            "vowel": "鼻音成音節",
+            "cells": [
+              null,
+              {
+                "text": "mư&ngư<br>吳",
+                "ipa": "/m̍/&/ŋ̍/"
+              },
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          "glides": []
         }
       ]
     },
@@ -531,64 +558,10 @@
       ],
       "rows": [
         [
-          "1",
-          "陰平",
-          "55",
-          "a｜啊"
-        ],
-        [
-          "2",
-          "陰上",
-          "25",
-          "á｜啞"
-        ],
-        [
-          "3",
-          "陰去",
-          "33",
-          "ạ｜亞"
-        ],
-        [
           "4",
           "陽平去",
           "21/22",
           "à｜牙"
-        ],
-        [
-          "5",
-          "陽上",
-          "13",
-          "ã｜瓦"
-        ],
-        [
-          "6",
-          "語法調",
-          "53",
-          "àh｜吖"
-        ],
-        [
-          "7",
-          "吞音調",
-          "35~45",
-          "dổk-hã si｜讀一下書"
-        ],
-        [
-          "8",
-          "上陰入",
-          "5",
-          "âk/âp｜吉/急"
-        ],
-        [
-          "9",
-          "下陰入",
-          "3",
-          "ạk/ạp｜格/鴿"
-        ],
-        [
-          "10",
-          "陽入",
-          "2",
-          "ầk/ầp｜勒/立<br>àk/àp｜辣/臘"
         ]
       ]
     }
