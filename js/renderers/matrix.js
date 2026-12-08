@@ -21,10 +21,14 @@ function renderMatrix(group) {
     // 第 1 列：主元音（跨行合并）
     html += `<th class="lmz-matrix-rowhead" rowspan="${totalRows}"><span class="lmz-ipa">${rg.main.vowel}</span></th>`;
     
-    // 核心修复：跳过 cells 的第 0 个元素，只遍历后面的 7 个韵尾
-    for (let i = 1; i <= cols.length; i++) {
+    // 核心修复：遍历整个 cells 数组，跳过第 0 位
+    for (let i = 1; i < rg.main.cells.length; i++) {
         const cell = rg.main.cells[i];
         html += `<td>${cell ? formatCellContent(cell) : '<div class="lmz-empty"></div>'}</td>`;
+    }
+    // 如果不够 7 列，补齐空白（虽然你的 JSON 长度是 8，但为了保险）
+    for (let i = rg.main.cells.length; i <= cols.length; i++) {
+        html += `<td><div class="lmz-empty"></div></td>`;
     }
     html += `</tr>`;
 
@@ -32,14 +36,17 @@ function renderMatrix(group) {
     glides.forEach((g) => {
       html += `<tr class="lmz-glide-row">`;
       
-      // 核心修复：同样跳过第 0 个元素，只遍历后面的 7 个韵尾
-      for (let i = 1; i <= cols.length; i++) {
+      // 核心修复：遍历整个 cells 数组，跳过第 0 位
+      for (let i = 1; i < g.cells.length; i++) {
         let cell = g.cells[i];
-        // 如果第 1 个格子（i=1）写的是“滑音”两个字，把它清空，防止错位
         if (cell && cell.text === '滑音') {
             cell = null; 
         }
         html += `<td>${cell ? formatCellContent(cell) : '<div class="lmz-empty"></div>'}</td>`;
+      }
+      // 补齐空白
+      for (let i = g.cells.length; i <= cols.length; i++) {
+        html += `<td><div class="lmz-empty"></div></td>`;
       }
       html += `</tr>`;
     });
@@ -51,7 +58,6 @@ function renderMatrix(group) {
   html += `<div class="lmz-matrix-mobile">`;
   group.rowGroups.forEach(rg => {
     html += `<div class="lmz-mobile-card"><div class="lmz-mobile-card-title">${rg.main.vowel}</div>`;
-    // 移动端也要跳过第 0 个元素
     html += renderMatrixMobileCells(rg.main.cells, cols);
     (rg.glides || []).forEach(g => {
       html += `<div class="lmz-mobile-glide"><span class="lmz-glide-tag">滑音</span>`;
@@ -66,8 +72,7 @@ function renderMatrix(group) {
 
 function renderMatrixMobileCells(cells, colHeaders) {
   let html = `<div class="lmz-mobile-cells">`;
-  // 移动端也是从索引 1 开始遍历
-  for (let i = 1; i <= colHeaders.length; i++) {
+  for (let i = 1; i < cells.length; i++) {
     let cell = cells[i];
     if (!cell || cell.text === '滑音') continue;
     html += `<div class="lmz-mobile-cell"><span class="lmz-mobile-tail">${colHeaders[i-1]}</span>${formatCellContent(cell)}</div>`;
