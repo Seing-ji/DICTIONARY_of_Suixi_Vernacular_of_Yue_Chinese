@@ -486,10 +486,18 @@
         color: #666 !important;
     }
 
-    /* 5. 韵母的行头（主要元音）变蓝加粗 */
+    /* 主元音列（合并后）垂直居中 */
     .lmz-matrix-rowhead {
-        color: var(--primary-color) !important;
-        font-weight: 600 !important;
+        vertical-align: middle !important;
+        text-align: center !important;
+    }
+
+    /* 主元音里的 IPA 音标：应用 Times New Roman，字号变大，使用深色 */
+    .lmz-matrix-rowhead .lmz-ipa {
+        font-family: "Times New Roman", Times, serif !important;
+        font-size: 1.15rem !important;
+        color: var(--text-color) !important;
+        font-weight: normal !important;
     }
     
     /* ====== 声调表格精准调整 ====== */
