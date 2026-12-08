@@ -306,6 +306,16 @@
     @media (max-width: 480px) {
         .main-title { font-size: 1.6rem; }
     }
+        /* ===== 简介部分的卡片框 ===== */
+    .intro-section {
+        border: 1px solid var(--border-color) !important; /* 边框颜色 */
+        border-radius: 8px !important;                    /* 圆角 */
+        padding: 16px 20px !important;                    /* 内边距，让文字不贴边 */
+        background-color: #f9fafc !important;             /* 背景色（微微发灰，区别于纯白） */
+        margin-bottom: 16px !important;                   /* 卡片之间的间距 */
+        box-shadow: 0 1px 3px rgba(0,0,0,0.02) !important;/* 极淡的阴影，增加立体感 */
+    }
+    /* 如果觉得灰底不好看，想要纯白底，可以把上面那句 background-color 改为：#ffffff */
 </style>
 </head>
 <body>
