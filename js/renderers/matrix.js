@@ -32,6 +32,7 @@ function renderMatrix(group) {
 
 function renderMatrixRow(row, isGlide) {
   let html = `<tr class="${isGlide ? 'lmz-glide-row' : 'lmz-main-row'}">`;
+  // 保留滑音的标签，但文字统一变蓝
   html += `<th class="lmz-matrix-rowhead">${isGlide ? '<span class="lmz-glide-tag">滑音</span>' : row.vowel}</th>`;
   row.cells.forEach(cell => {
     if (!cell) { html += `<td class="lmz-empty"></td>`; return; }
@@ -51,16 +52,44 @@ function renderMatrixMobileCells(cells, colHeaders) {
   return html;
 }
 
-/* 核心拆分函数：把 "a家" 拆成字母和汉字，把 "/aː/" 独立出来 */
+/* 完美拆分拉丁字符和中文，并处理 <br> 和特殊字符 */
+function splitTextAndLatin(text) {
+  if (!text) return '';
+  let result = '';
+  let i = 0;
+  // 正则表达式：匹配任何拉丁字母、数字、越南语变音字符、特殊符号，或者是中文，或者是 <br>
+  const regex = /([a-zA-Z0-9\u00C0-\u024F\u0300-\u036F\*]+)|([\u4e00-\u9fa5]+)|(<br>)/g;
+  
+  let match;
+  let lastIndex = 0;
+  while ((match = regex.exec(text)) !== null) {
+    // 处理匹配前的非字母符号（如空格、斜杠等）
+    if (match.index > lastIndex) {
+      result += text.slice(lastIndex, match.index);
+    }
+    
+    if (match[1]) { // 拉丁字母/符号
+      result += `<span class="lmz-latin">${match[1]}</span>`;
+    } else if (match[2]) { // 中文
+      result += `<span class="lmz-chinese">${match[2]}</span>`;
+    } else if (match[3]) { // <br>
+      result += match[3];
+    }
+    
+    lastIndex = regex.lastIndex;
+  }
+  // 处理末尾剩余的字符
+  if (lastIndex < text.length) {
+    result += text.slice(lastIndex);
+  }
+  return result;
+}
+
+/* 格式化单元格内容 */
 function formatCellContent(cell) {
     let textHtml = '';
     if (cell.text) {
-        // 正则：匹配中文字符、或者拉丁字母/数字/符号
-        textHtml = cell.text.replace(/([a-zA-Z0-9\*]+)|([\u4e00-\u9fa5]+)/g, (match, latin, chinese) => {
-            if (latin) return `<span class="lmz-latin">${latin}</span>`;
-            if (chinese) return `<span class="lmz-chinese">${chinese}</span>`;
-            return match;
-        });
+        textHtml = splitTextAndLatin(cell.text);
     }
     let ipaHtml = cell.ipa ? `<span class="lmz-ipa">${cell.ipa}</span>` : '';
     return `<div class="lmz-cell-text">${textHtml}</div>${ipaHtml}`;
