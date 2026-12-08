@@ -21,14 +21,11 @@ function renderMatrix(group) {
     // 第 1 列：主元音（跨行合并）
     html += `<th class="lmz-matrix-rowhead" rowspan="${totalRows}"><span class="lmz-ipa">${rg.main.vowel}</span></th>`;
     
-    // 核心修复：遍历整个 cells 数组，跳过第 0 位
-    for (let i = 1; i < rg.main.cells.length; i++) {
+    // 核心修复：因为 JSON 的第 0 位是 null，真实数据从第 1 位开始。
+    // 所以我们要提取索引 1 到 7，正好是 7 列！
+    for (let i = 1; i <= 7; i++) {
         const cell = rg.main.cells[i];
         html += `<td>${cell ? formatCellContent(cell) : '<div class="lmz-empty"></div>'}</td>`;
-    }
-    // 如果不够 7 列，补齐空白（虽然你的 JSON 长度是 8，但为了保险）
-    for (let i = rg.main.cells.length; i <= cols.length; i++) {
-        html += `<td><div class="lmz-empty"></div></td>`;
     }
     html += `</tr>`;
 
@@ -36,17 +33,14 @@ function renderMatrix(group) {
     glides.forEach((g) => {
       html += `<tr class="lmz-glide-row">`;
       
-      // 核心修复：遍历整个 cells 数组，跳过第 0 位
-      for (let i = 1; i < g.cells.length; i++) {
+      // 核心修复：同样提取索引 1 到 7
+      for (let i = 1; i <= 7; i++) {
         let cell = g.cells[i];
+        // 如果第 1 个格子（i=1）写的是“滑音”两个字，把它清空
         if (cell && cell.text === '滑音') {
             cell = null; 
         }
         html += `<td>${cell ? formatCellContent(cell) : '<div class="lmz-empty"></div>'}</td>`;
-      }
-      // 补齐空白
-      for (let i = g.cells.length; i <= cols.length; i++) {
-        html += `<td><div class="lmz-empty"></div></td>`;
       }
       html += `</tr>`;
     });
@@ -72,7 +66,8 @@ function renderMatrix(group) {
 
 function renderMatrixMobileCells(cells, colHeaders) {
   let html = `<div class="lmz-mobile-cells">`;
-  for (let i = 1; i < cells.length; i++) {
+  // 移动端同样从索引 1 取到 7
+  for (let i = 1; i <= 7; i++) {
     let cell = cells[i];
     if (!cell || cell.text === '滑音') continue;
     html += `<div class="lmz-mobile-cell"><span class="lmz-mobile-tail">${colHeaders[i-1]}</span>${formatCellContent(cell)}</div>`;
