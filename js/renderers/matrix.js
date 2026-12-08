@@ -3,24 +3,24 @@ function renderMatrix(group) {
   const cols = group.colHeaders;
   let html = `<div class="lmz-group"><h3 class="lmz-group-title">${group.title}</h3>`;
 
-  // 桌面表格
+  // 桌面表格（表头只有：主要元音 + 7个韵尾，去掉了独立的滑音列）
   html += `<div class="lmz-matrix-desktop"><div class="lmz-matrix-scroll"><table class="lmz-matrix-table">`;
-  html += `<thead><tr><th class="lmz-matrix-rowhead">${group.rowHeaderLabel || ''}</th><th>滑音</th>`;
+  html += `<thead><tr><th class="lmz-matrix-rowhead">${group.rowHeaderLabel || ''}</th>`;
   cols.forEach(c => { html += `<th>${c}</th>`; });
   html += `</tr></thead><tbody>`;
   
   group.rowGroups.forEach(rg => {
     const glides = rg.glides || [];
     const glideCount = glides.length;
-    // 总行数 = 1行主元音本体 + n行滑音
+    // 计算当前主元音组的总行数（本体 1 行 + 滑音 n 行）
     const totalRows = 1 + glideCount;
 
     // 1. 渲染主元音本体行
-    // 第一列主元音：跨 totalRows 行
-    // 第二列滑音标志：留空，不跨行（占1行）
     html += `<tr class="lmz-main-row">`;
-    html += `<th class="lmz-matrix-rowhead" rowspan="${totalRows}">${rg.main.vowel}</th>`;
-    html += `<td class="lmz-glide-tag-cell"></td>`;
+    // 主元音格：如果有滑音，使用 rowspan 合并行，且用 .lmz-latin 包裹以显示蓝色字体
+    html += `<th class="lmz-matrix-rowhead" rowspan="${totalRows}"><span class="lmz-latin">${rg.main.vowel}</span></th>`;
+    
+    // 韵尾部分
     rg.main.cells.forEach(cell => {
       html += `<td>${cell ? formatCellContent(cell) : '<div class="lmz-empty"></div>'}</td>`;
     });
@@ -29,15 +29,11 @@ function renderMatrix(group) {
     // 2. 渲染滑音行
     glides.forEach((g, idx) => {
       html += `<tr class="lmz-glide-row">`;
-      // 第一列主元音：已经被上方跨行占用了，这里不能再写 <td>，直接跳过！
+      // 第一个 td 被主元音 rowspan 占用了，所以这里直接从韵尾开始渲染
       
-      // 第二列滑音标志：如果是第一条滑音，则跨 glideCount 行；如果是后续滑音，直接跳过！
-      if (idx === 0) {
-        html += `<td class="lmz-glide-tag-cell" rowspan="${glideCount}">滑音</td>`;
-      }
-      
-      // 后面的韵尾格子
       g.cells.forEach(cell => {
+        // 如果格子有内容，正常渲染；如果是第一个格（Ø列）且为空，也可以正常渲染空白
+        // 这里为了区分滑音，可以稍微给个不一样的处理，但结构上不用动
         html += `<td>${cell ? formatCellContent(cell) : '<div class="lmz-empty"></div>'}</td>`;
       });
       html += `</tr>`;
@@ -46,7 +42,7 @@ function renderMatrix(group) {
   
   html += `</tbody></table></div></div>`;
 
-  // 移动卡片 (移动端不需要行合并，保持堆叠)
+  // 移动卡片 (移动端)
   html += `<div class="lmz-matrix-mobile">`;
   group.rowGroups.forEach(rg => {
     html += `<div class="lmz-mobile-card"><div class="lmz-mobile-card-title">${rg.main.vowel}</div>`;
