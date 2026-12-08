@@ -458,6 +458,50 @@
     @media (max-width: 480px) {
         .main-title { font-size: 1.6rem; }
     }
+        /* ====== 终极渲染修复 ====== */
+
+    /* 1. 优先使用西文字体（Be Vietnam Pro），遇到中文自动退回仿宋 */
+    .lmz-cell-text, 
+    .lmz-matrix-rowhead, 
+    .lmz-list-table, 
+    .lmz-grid-cell,
+    #panel-romanization, 
+    #panel-reading, 
+    #panel-intro {
+        font-family: "Be Vietnam Pro", "Fangsong", "仿宋", "Times New Roman", Times, serif !important;
+    }
+
+    /* 2. 韵母的行头（主要元音）变蓝加粗 */
+    .lmz-matrix-rowhead {
+        color: var(--primary-color) !important;
+        font-weight: 600 !important;
+    }
+    /* 滑音的 tag 保持浅色，但里面的文字恢复正常黑色 */
+    .lmz-glide-row .lmz-matrix-rowhead {
+        color: var(--text-color) !important;
+    }
+
+    /* 3. 声调表格：全部居中 */
+    .lmz-list-table th, 
+    .lmz-list-table td {
+        text-align: center !important;
+        vertical-align: middle !important;
+    }
+
+    /* 4. 声调的拉丁字母（調類、調值）变蓝 */
+    .lmz-list-latin {
+        color: var(--primary-color) !important;
+        font-weight: 500 !important;
+    }
+
+    /* 5. 彻底取消滑音背景和标灰 */
+    .lmz-glide-row {
+        background: transparent !important;
+    }
+    .lmz-glide-row td, 
+    .lmz-glide-row .lmz-cell-text {
+        color: var(--text-color) !important;
+    }
 </style>
 </head>
 <body>
@@ -577,10 +621,10 @@
         </div>
         <div class="side-nav-links">
             <button class="side-nav-btn active" data-panel="character"><span class="nav-icon">🔎</span>查字</button>
-            <button class="side-nav-btn" data-panel="vocab"><span class="nav-icon">📖</span>查詞</button>
-            <button class="side-nav-btn" data-panel="romanization"><span class="nav-icon">🔤</span>羅馬字方案</button>
+            <button class="side-nav-btn" data-panel="vocab"><span class="nav-icon">🦉</span>查詞</button>
+            <button class="side-nav-btn" data-panel="romanization"><span class="nav-icon">🔠</span>羅馬字方案</button>
             <button class="side-nav-btn" data-panel="reading"><span class="nav-icon">📚</span>閱讀</button>
-            <button class="side-nav-btn" data-panel="intro"><span class="nav-icon">ℹ️</span>簡介</button>
+            <button class="side-nav-btn" data-panel="intro"><span class="nav-icon">📜</span>簡介</button>
         </div>
         <div class="side-nav-status">
             <div class="side-status-title">數據狀態</div>
@@ -1143,47 +1187,6 @@ if ('serviceWorker' in navigator) {
             .catch(e => console.log('SW 注册失败：', e));
     });
 }
-    /* ====== 强制罗马字、阅读、简介区域的字体完美回退 ====== */
-    
-    /* 针对三个板块的容器 */
-    #panel-romanization, #panel-reading, #panel-intro {
-        font-family: "Be Vietnam Pro", "Fangsong", "仿宋", "Times New Roman", Times, serif !important;
-    }
-
-    /* 针对罗马字方案里的所有表格、单元格、span标签 */
-    .lmz-group, 
-    .lmz-grid-cell *, 
-    .lmz-matrix-table *, 
-    .lmz-list-table *,
-    .lmz-mobile-card * {
-        font-family: "Be Vietnam Pro", "Fangsong", "仿宋", "Times New Roman", Times, serif !important;
-    }
-
-    /* 让声调表居中，并让第2列(調類)和第3列(調值)变为主题蓝 */
-    .lmz-list-table th, .lmz-list-table td {
-        text-align: center !important;
-        vertical-align: middle !important;
-    }
-    .lmz-list-table td:nth-child(2), 
-    .lmz-list-table td:nth-child(3) {
-        color: var(--primary-color) !important;
-        font-weight: 500 !important;
-    }
-
-    /* 让韵母的行头（主要元音）变为主题蓝 */
-    .lmz-matrix-rowhead {
-        color: var(--primary-color) !important;
-        font-weight: 600 !important;
-    }
-    
-    /* 完全取消滑音标灰 */
-    .lmz-glide-row {
-        background: transparent !important;
-    }
-    .lmz-glide-row .lmz-matrix-rowhead, 
-    .lmz-glide-row td {
-        color: var(--text-color) !important; /* 恢复正常颜色 */
-    }
 </script>
 </body>
 </html>
