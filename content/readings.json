@@ -4,5 +4,11 @@
     "type": "pdf",
     "path": "readings/The Orthographic Rules for the Romanization of Suixi Vernacular of Yue Chinese.pdf",
     "desc": "关于遂溪遂城土白話羅馬字拼寫的準則介紹"
+  },
+  {
+    "title":"羅馬字輸入法安裝",
+    "type": "pdf",
+    "path": "readings/Installation of Romanization Input Method.pdf",
+    "desc": "主要介紹如何在手機與電腦端安裝使用輸入羅馬字的越南語國語字輸入法"
   }
 ]
