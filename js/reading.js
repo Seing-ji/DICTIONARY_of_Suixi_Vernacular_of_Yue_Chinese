@@ -8,7 +8,7 @@ async function renderReadingList(container, list) {
   let html = `<div class="reading-list">`;
   list.forEach((item, idx) => {
     // 使用 details 标签实现原生折叠功能
-    html += `<details class="reading-item" ${idx === 0 ? 'open' : ''}>
+    html += `<details class="reading-item">
       <summary class="reading-item-header">
         <div style="display:flex; align-items:center; gap:10px;">
           <span class="reading-title">${item.title}</span>
