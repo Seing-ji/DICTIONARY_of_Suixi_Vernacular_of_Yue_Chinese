@@ -1,37 +1,50 @@
-/* 阅读区渲染：pdf / txt / csv */
+/* 阅读区渲染：pdf / txt / csv（折叠展开版） */
 async function renderReadingList(container, list) {
   if (!list.length) {
     container.innerHTML = `<div class="no-results"><p>暫無閱讀內容</p></div>`;
     return;
   }
+  
   let html = `<div class="reading-list">`;
   list.forEach((item, idx) => {
-    html += `<div class="reading-item">
-      <div class="reading-item-header">
-        <span class="reading-title">${item.title}</span>
-        <span class="reading-type-tag">${item.type.toUpperCase()}</span>
+    // 使用 details 标签实现原生折叠功能
+    html += `<details class="reading-item" ${idx === 0 ? 'open' : ''}>
+      <summary class="reading-item-header">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="reading-title">${item.title}</span>
+          <span class="reading-type-tag">${item.type.toUpperCase()}</span>
+        </div>
+        <span class="reading-arrow">▼</span>
+      </summary>
+      <div class="reading-content-body">
+        ${item.desc ? `<div class="reading-desc">${item.desc}</div>` : ''}
+        <div class="reading-content" id="reading-content-${idx}">
+          <div class="loading" style="padding:20px;"><div class="spinner" style="width:30px;height:30px;"></div></div>
+        </div>
       </div>
-      ${item.desc ? `<div class="reading-desc">${item.desc}</div>` : ''}
-      <div class="reading-content" id="reading-content-${idx}"></div>
-    </div>`;
+    </details>`;
   });
   html += `</div>`;
   container.innerHTML = html;
 
+  // 遍历加载内容（这里保持只加载一次，提升性能）
   for (let i = 0; i < list.length; i++) {
     const item = list[i];
     const el = document.getElementById(`reading-content-${i}`);
     try {
       if (item.type === 'txt') {
         const res = await fetch(item.path);
+        if (!res.ok) throw new Error('文件不存在');
         const text = await res.text();
         el.innerHTML = `<pre class="reading-txt">${escapeHtml(text)}</pre>`;
       } else if (item.type === 'csv') {
         const res = await fetch(item.path);
+        if (!res.ok) throw new Error('文件不存在');
         const text = await res.text();
         el.innerHTML = renderCsvTable(parseCsv(text));
       } else if (item.type === 'pdf') {
-        el.innerHTML = `<iframe class="reading-pdf" src="${item.path}" title="${item.title}"></iframe>`;
+        // PDF 渲染，先留白，等用户点开时再加载可以节省流量（如果你 PDF 不大，直接加载也可以）
+        el.innerHTML = `<iframe class="reading-pdf" src="${item.path}" title="${item.title}" loading="lazy"></iframe>`;
       }
     } catch (e) {
       el.innerHTML = `<div class="error-message">加載失敗：${e.message}</div>`;
