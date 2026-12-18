@@ -10,7 +10,7 @@ async function renderReadingList(container, list) {
 
   let html = `<div class="reading-list">`;
   sortedList.forEach((item, idx) => {
-    const pinTag = item.pinned ? `<span class="pin-tag">📌 置頂</span>` : '';
+    const pinTag = item.pinned ? `<span class="pin-tag">🎯 置頂</span>` : '';
     html += `<details class="reading-item">
       <summary class="reading-item-header">
         <div style="display:flex; align-items:center; gap:10px;">
