@@ -316,6 +316,51 @@
         box-shadow: 0 1px 3px rgba(0,0,0,0.02) !important;/* 极淡的阴影，增加立体感 */
     }
     /* 如果觉得灰底不好看，想要纯白底，可以把上面那句 background-color 改为：#ffffff */
+    
+    /* 简介折叠与置顶 */
+    .pin-tag {
+        display: inline-block;
+        font-size: 0.75rem;
+        background: #fff3cd;
+        color: #856404;
+        border: 1px solid #ffeaa7;
+        border-radius: 4px;
+        padding: 1px 6px;
+        margin-right: 6px;
+        font-weight: 500;
+    }
+
+    .intro-section {
+        border: 1px solid var(--border-color) !important;
+        border-radius: 8px !important;
+        padding: 0 !important; /* 取消内边距，由内部 body 控制 */
+        background-color: #f9fafc !important;
+        margin-bottom: 16px !important;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.02) !important;
+        overflow: hidden;
+    }
+
+    .intro-summary {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 20px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 1.15rem;
+        color: var(--primary-color);
+        list-style: none;
+        user-select: none;
+    }
+    .intro-summary::-webkit-details-marker { display: none; }
+
+    .intro-body {
+        padding: 0 20px 16px;
+    }
+    .intro-body p {
+        margin-bottom: 6px;
+        line-height: 1.7;
+    }
 </style>
 </head>
 <body>
@@ -788,9 +833,22 @@ async function renderIntro() {
     const el = document.getElementById('intro-container');
     if (!contentCache.intro) { el.innerHTML = `<div class="no-results"><p>暫無簡介內容</p></div>`; return; }
     const c = contentCache.intro;
-    el.innerHTML = `<h2>${c.title || '簡介'}</h2>` + (c.sections || []).map(s =>
-        `<div class="intro-section"><h3>${s.heading || ''}</h3>${(s.paragraphs || []).map(p => `<p>${p}</p>`).join('')}</div>`
-    ).join('');
+    
+    // 先对 sections 按 pinned 排序
+    const sections = [...(c.sections || [])].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+
+    el.innerHTML = `<h2>${c.title || '簡介'}</h2>` + sections.map(s => {
+        const pinTag = s.pinned ? `<span class="pin-tag">🎯 置頂</span>` : '';
+        return `<details class="intro-section">
+            <summary class="intro-summary">
+                <span class="intro-heading">${pinTag}${s.heading || ''}</span>
+                <span class="reading-arrow">▼</span>
+            </summary>
+            <div class="intro-body">
+                ${(s.paragraphs || []).map(p => `<p>${p}</p>`).join('')}
+            </div>
+        </details>`;
+    }).join('');
 }
 
 function handleEmptySearch(mode) {
