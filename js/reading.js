@@ -1,16 +1,20 @@
-/* 阅读区渲染：pdf / txt / csv（折叠展开版） */
+/* 阅读区渲染：pdf / txt / csv（折叠+置顶版） */
 async function renderReadingList(container, list) {
   if (!list.length) {
     container.innerHTML = `<div class="no-results"><p>暫無閱讀內容</p></div>`;
     return;
   }
-  
+
+  // 根据 pinned 排序：置顶的在前，保持原有相对顺序
+  const sortedList = [...list].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+
   let html = `<div class="reading-list">`;
-  list.forEach((item, idx) => {
-    // 使用 details 标签实现原生折叠功能
+  sortedList.forEach((item, idx) => {
+    const pinTag = item.pinned ? `<span class="pin-tag">📌 置頂</span>` : '';
     html += `<details class="reading-item">
       <summary class="reading-item-header">
         <div style="display:flex; align-items:center; gap:10px;">
+          ${pinTag}
           <span class="reading-title">${item.title}</span>
           <span class="reading-type-tag">${item.type.toUpperCase()}</span>
         </div>
@@ -27,9 +31,8 @@ async function renderReadingList(container, list) {
   html += `</div>`;
   container.innerHTML = html;
 
-  // 遍历加载内容（这里保持只加载一次，提升性能）
-  for (let i = 0; i < list.length; i++) {
-    const item = list[i];
+  for (let i = 0; i < sortedList.length; i++) {
+    const item = sortedList[i];
     const el = document.getElementById(`reading-content-${i}`);
     try {
       if (item.type === 'txt') {
@@ -43,7 +46,6 @@ async function renderReadingList(container, list) {
         const text = await res.text();
         el.innerHTML = renderCsvTable(parseCsv(text));
       } else if (item.type === 'pdf') {
-        // PDF 渲染，先留白，等用户点开时再加载可以节省流量（如果你 PDF 不大，直接加载也可以）
         el.innerHTML = `<iframe class="reading-pdf" src="${item.path}" title="${item.title}" loading="lazy"></iframe>`;
       }
     } catch (e) {
@@ -56,7 +58,6 @@ function escapeHtml(s) {
   return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-/* 轻量 CSV 解析（支持引号转义） */
 function parseCsv(text) {
   const rows = [];
   let row = [], field = '', inQuotes = false;
@@ -70,7 +71,7 @@ function parseCsv(text) {
       if (ch === '"') inQuotes = true;
       else if (ch === ',') { row.push(field); field = ''; }
       else if (ch === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
-      else if (ch === '\r') { /* skip */ }
+      else if (ch === '\r') {}
       else field += ch;
     }
   }
