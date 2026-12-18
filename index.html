@@ -301,6 +301,8 @@
         .results-header { flex-direction: column; align-items: flex-start; gap: 6px; }
         .result-item { padding: 14px; }
         .character { font-size: 2rem; }
+        .reading-item-header > div, .intro-summary { flex-wrap: wrap; gap: 6px; }
+        .reading-title { word-break: break-word; }
         footer { font-size: 0.95rem; }
     }
     @media (max-width: 480px) {
@@ -328,6 +330,8 @@
         padding: 1px 6px;
         margin-right: 6px;
         font-weight: 500;
+        white-space: nowrap !important; /* 👈 强制不换行 */
+        flex-shrink: 0 !important;      /* 👈 不被长标题挤压变形 */
     }
 
     .intro-section {
