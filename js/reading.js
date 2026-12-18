@@ -46,8 +46,19 @@ async function renderReadingList(container, list) {
         const text = await res.text();
         el.innerHTML = renderCsvTable(parseCsv(text));
       } else if (item.type === 'pdf') {
+    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    if (isMobile) {
+        el.innerHTML = `
+            <div class="pdf-mobile-card">
+                <div class="pdf-mobile-icon">📄</div>
+                <div class="pdf-mobile-text">點擊進入閱讀</div>
+                <a class="pdf-mobile-btn" href="${item.path}" target="_blank" rel="noopener">打開 PDF 文檔</a>
+            </div>
+        `;
+    } else {
         el.innerHTML = `<iframe class="reading-pdf" src="${item.path}" title="${item.title}" loading="lazy"></iframe>`;
-      }
+    }
+}
     } catch (e) {
       el.innerHTML = `<div class="error-message">加載失敗：${e.message}</div>`;
     }
