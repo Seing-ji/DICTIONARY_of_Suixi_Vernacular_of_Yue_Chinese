@@ -31,19 +31,17 @@
         --sidebar-width: 240px;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    
     body {
         background-color: var(--background-color); color: var(--text-color);
         line-height: 1.5; padding: 12px;
         font-family: "Fangsong", "仿宋", "Be Vietnam Pro", "Times New Roman", Times, serif;
         font-size: 1em; scroll-behavior: smooth;
     }
-    
     .app-layout { max-width: 1240px; margin: 0 auto; display: flex; gap: 16px; align-items: flex-start; }
     .main-content { flex: 1; min-width: 0; }
     .dictionary-container { background: white; border-radius: 10px; box-shadow: var(--shadow); overflow: hidden; }
-    
-    /* ===== 主内容区顶部 Header ===== */
+
+    /* Header */
     .site-header { background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white; padding: 24px 20px; }
     .header-content { display: flex; align-items: center; justify-content: center; gap: 20px; }
     .header-logo { width: 72px; height: 72px; border-radius: 16px; background: white; padding: 4px; object-fit: contain; flex-shrink: 0; }
@@ -53,8 +51,8 @@
 
     .panel-section { padding: 24px; }
     .panel-section.hidden { display: none; }
-    
-    /* ===== 搜索区 ===== */
+
+    /* 搜索区 */
     .search-section { padding: 20px 24px 24px; background: #f9fafc; border-bottom: 1px solid var(--border-color); }
     .search-mode { display: flex; margin-bottom: 18px; border-radius: 6px; overflow: hidden; background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
     .mode-btn { flex: 1; padding: 13px 14px; text-align: center; background: white; border: none; cursor: pointer; font-size: 1.05rem; transition: all 0.3s; font-weight: 500; font-family: inherit; color: var(--text-color); }
@@ -75,13 +73,13 @@
     .exact-match-checkbox { width: 19px; height: 19px; cursor: pointer; }
     .category-filter { display: flex; align-items: center; gap: 10px; font-size: 1rem; }
     .category-select { padding: 10px 14px; border-radius: 6px; border: 1px solid var(--border-color); font-size: 1rem; min-width: 180px; background: white; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.1); height: 44px; font-family: inherit; }
-    
+
     .lmz-input-mode, .vocab-lmz-mode, .lmz-value, .example-lmz {
         font-family: "Be Vietnam Pro", "Times New Roman", Times, serif !important;
         font-weight: 400 !important;
     }
-    
-    /* ===== 结果卡片 ===== */
+
+    /* 结果 */
     .results-section { padding: 24px; min-height: 300px; transition: opacity .3s ease; }
     .results-section:not(.visible) .result-item { display: none; }
     .results-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border-color); }
@@ -111,8 +109,7 @@
     .example-bracket-line { display: block; margin-top: 4px; font-size: 0.98rem; line-height: 1.5; }
     .example-lmz { font-size: 1.2rem; color: var(--primary-color); margin-bottom: 4px; padding-right: 38px; word-break: break-word; }
     .example-translation { font-size: 0.92rem; color: #666; font-style: italic; padding-right: 38px; }
-    
-    /* 音频按钮 */
+
     .audio-play-btn {
         background: white; color: var(--audio-color); border: 1px solid var(--audio-color); border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 0; transition: all .2s; padding: 0; width: 34px; height: 34px;
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='%234a6fa5'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E");
@@ -122,33 +119,26 @@
     .audio-play-btn.playing { background-color: var(--audio-color); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M6 19h4V5H6v14zm8-14v14h4V5h-4z'/%3E%3C/svg%3E"); }
     .audio-play-btn:disabled { opacity: 0.3; cursor: not-allowed; }
     .example-audio-btn { width: 30px; height: 30px; background-size: 13px 13px; }
-    
-    /* 空状态 / 加载 / 错误 */
+
     .no-results { text-align: center; padding: 48px 16px; color: #666; }
     .no-results-icon { font-size: 2.8rem; margin-bottom: 10px; opacity: 0.5; }
     .loading { text-align: center; padding: 48px 16px; }
     .spinner { border: 4px solid rgba(0,0,0,0.1); border-radius: 50%; border-top: 4px solid var(--primary-color); width: 48px; height: 48px; animation: spin 1s linear infinite; margin: 0 auto 14px; }
     @keyframes spin { to { transform: rotate(360deg); } }
     .error-message { background: #f8d7da; color: #dc3545; padding: 14px; border-radius: 5px; border-left: 4px solid #dc3545; word-wrap: break-word; }
-    
-    /* 页脚 */
+
     footer { text-align: center; padding: 18px; font-size: 1.05rem; color: #666; border-top: 1px solid var(--border-color); background: #f9fafc; }
     footer .latin { font-family: "Be Vietnam Pro", "Times New Roman", Times, serif !important; font-weight: 400 !important; }
-    
-    /* ===== 悬浮按钮（返回顶部 + 手机端菜单） ===== */
-    .scroll-to-top {
-        position: fixed; bottom: 30px; right: 30px; width: 48px; height: 48px; background: var(--primary-color); color: white; border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; box-shadow: 0 3px 10px rgba(0,0,0,0.2); opacity: 0; visibility: hidden; transition: all .3s ease; z-index: 1000; font-family: "Times New Roman", serif !important;
-    }
+
+    .scroll-to-top { position: fixed; bottom: 30px; right: 30px; width: 48px; height: 48px; background: var(--primary-color); color: white; border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; box-shadow: 0 3px 10px rgba(0,0,0,0.2); opacity: 0; visibility: hidden; transition: all .3s ease; z-index: 1000; font-family: "Times New Roman", serif !important; }
     .scroll-to-top.visible { opacity: 1; visibility: visible; }
     .scroll-to-top:hover { background: var(--secondary-color); transform: translateY(-3px); }
 
-    .mobile-menu-btn {
-        display: none; position: fixed; bottom: 20px; right: 20px; width: 48px; height: 48px; border-radius: 50%; background: var(--primary-color); color: white; border: none; font-size: 1.5rem; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.2); z-index: 1000; align-items: center; justify-content: center;
-    }
+    .mobile-menu-btn { display: none; position: fixed; bottom: 20px; right: 20px; width: 48px; height: 48px; border-radius: 50%; background: var(--primary-color); color: white; border: none; font-size: 1.5rem; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.2); z-index: 1000; align-items: center; justify-content: center; }
     .mobile-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.4); z-index: 1005; opacity: 0; transition: opacity 0.3s; }
     .mobile-overlay.active { display: block; opacity: 1; }
-    
-    /* ===== 右侧信息栏 ===== */
+
+    /* 右侧栏 */
     .side-nav { width: var(--sidebar-width); flex-shrink: 0; background: white; border-radius: 10px; box-shadow: var(--shadow); position: sticky; top: 12px; align-self: stretch; display: flex; flex-direction: column; overflow: hidden; max-height: calc(100vh - 24px); }
     .side-nav-brand { padding: 16px; text-align: center; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white; flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: 12px; }
     .side-nav-brand img { width: 40px; height: 40px; border-radius: 8px; background: white; padding: 2px; object-fit: contain; margin: 0; }
@@ -159,8 +149,7 @@
     .side-nav-btn:hover { background: #eef2f8; color: var(--primary-color); }
     .side-nav-btn.active { background: var(--primary-color); color: white; }
     .side-nav-btn.active .nav-icon { color: white; }
-    
-    /* 右侧栏内的数据状态 + 音量 */
+
     .side-nav-status { padding: 12px 14px 14px; border-top: 1px solid var(--border-color); background: #fafbfd; flex-shrink: 0; }
     .side-status-title { font-size: 0.82rem; font-weight: 600; color: #856404; margin-bottom: 6px; }
     .side-nav-status .data-status-container { font-size: 0.78rem; line-height: 1.5; color: #6b5d2e; word-break: break-word; margin-bottom: 10px; max-height: 110px; overflow-y: auto; }
@@ -174,16 +163,14 @@
     .side-nav-status .volume-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--audio-color); cursor: pointer; border: 2px solid white; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
     .side-nav-status .volume-slider::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--audio-color); cursor: pointer; border: 2px solid white; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
 
-    /* ===== LMZ 声韵调渲染 ===== */
+    /* LMZ 渲染 */
     .lmz-group { margin-bottom: 28px; }
     .lmz-group-title { font-size: 1.25rem; color: var(--primary-color); margin-bottom: 12px; }
     .lmz-ipa { font-size: 0.85em; color: #888; }
-    
     .lmz-grid { display: grid; grid-template-columns: repeat(var(--grid-cols, 4), 1fr); gap: 8px; }
     .lmz-grid-cell { border: 1px solid var(--border-color); border-radius: 6px; padding: 10px; text-align: center; background: white; }
     .lmz-grid-symbol { font-size: 1.05rem; font-weight: 600; color: var(--primary-color); }
     .lmz-grid-example { font-size: 0.95rem; margin-top: 4px; }
-    
     .lmz-matrix-desktop { display: block; }
     .lmz-matrix-mobile { display: none; }
     .lmz-matrix-scroll { overflow-x: auto; border: 1px solid var(--border-color); border-radius: 6px; }
@@ -195,79 +182,69 @@
     .lmz-glide-tag { display: inline-block; font-size: 0.7rem; background: #e8eef7; color: #6b8cbc; border-radius: 4px; padding: 1px 6px; margin-right: 4px; }
     .lmz-cell-text { font-size: 1rem; line-height: 1.3; }
     .lmz-empty { background: #fcfcfc; }
-    
     .lmz-mobile-card { border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; margin-bottom: 12px; background: white; }
     .lmz-mobile-card-title { font-weight: 600; color: var(--primary-color); margin-bottom: 8px; }
     .lmz-mobile-cells { display: flex; flex-direction: column; gap: 4px; }
     .lmz-mobile-cell { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
     .lmz-mobile-tail { font-size: 0.8rem; color: #888; min-width: 48px; }
     .lmz-mobile-glide { margin-top: 8px; padding-left: 12px; border-left: 3px solid #e8eef7; }
-    
-    /* 声调表格居中 + 特定列变蓝 */
     .lmz-list-scroll { overflow-x: auto; border: 1px solid var(--border-color); border-radius: 6px; }
     .lmz-list-table { border-collapse: collapse; width: 100%; display: table !important; }
     .lmz-list-table th, .lmz-list-table td { border: 1px solid var(--border-color); padding: 8px 12px; text-align: center; vertical-align: middle; }
     .lmz-list-table thead th { background: #f0f4fa; }
     .lmz-list-table td:nth-child(2), .lmz-list-table td:nth-child(3) { color: var(--text-color) !important; }
-    
-    /* 阅读区 */
-    .reading-item { border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 18px; overflow: hidden; background: white; }
-    .reading-item-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: #f7f9fc; border-bottom: 1px solid var(--border-color); }
+
+    /* 阅读 */
+    .reading-item { border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 16px; overflow: hidden; background: white; transition: all 0.3s ease; }
+    .reading-item:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .reading-item summary::-webkit-details-marker { display: none; }
+    .reading-item-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; background: #f7f9fc; border-bottom: 1px solid transparent; cursor: pointer; user-select: none; list-style: none; }
+    .reading-item[open] .reading-item-header { border-bottom-color: var(--border-color); background: #eef2f8; }
+    .reading-arrow { font-size: 0.8rem; color: #888; transition: transform 0.3s ease; }
+    .reading-item[open] .reading-arrow { transform: rotate(180deg); }
+    .reading-content-body { padding: 16px; }
     .reading-title { font-size: 1.08rem; font-weight: 600; }
     .reading-type-tag { font-size: 0.75rem; background: var(--primary-color); color: white; border-radius: 4px; padding: 2px 8px; }
-    .reading-desc { padding: 8px 16px 0; color: #666; font-size: 0.9rem; }
-    .reading-content { padding: 12px 16px; }
+    .reading-desc { padding: 0; margin-bottom: 12px; color: #666; font-size: 0.95rem; font-style: italic; }
+    .reading-content { padding: 0; }
     .reading-txt { white-space: pre-wrap; word-break: break-word; font-size: 1rem; line-height: 1.6; margin: 0; }
     .reading-pdf { width: 100%; height: 70vh; border: 1px solid var(--border-color); border-radius: 4px; }
     .reading-csv-scroll { overflow-x: auto; }
     .reading-csv-table { border-collapse: collapse; width: 100%; min-width: 480px; }
     .reading-csv-table th, .reading-csv-table td { border: 1px solid var(--border-color); padding: 6px 10px; text-align: left; }
     .reading-csv-table thead th { background: #f0f4fa; }
-    .intro-section { margin-bottom: 18px; }
-    .intro-section h3 { color: var(--primary-color); margin-bottom: 6px; font-size: 1.15rem; }
-    .intro-section p { margin-bottom: 6px; line-height: 1.7; }
 
-    /* ===== 终极完美定制 CSS ===== */
+    /* 简介 */
+    .intro-section { border: 1px solid var(--border-color) !important; border-radius: 8px !important; padding: 0 !important; background-color: #f9fafc !important; margin-bottom: 16px !important; box-shadow: 0 1px 3px rgba(0,0,0,0.02) !important; overflow: hidden; }
+    .intro-summary { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; cursor: pointer; font-weight: 600; font-size: 1.15rem; color: var(--primary-color); list-style: none; user-select: none; }
+    .intro-summary::-webkit-details-marker { display: none; }
+    .intro-body { padding: 0 20px 16px; }
+    .intro-body p { margin-bottom: 6px; line-height: 1.7; }
+
+    /* 置顶标签 */
+    .pin-tag { display: inline-block; font-size: 0.75rem; background: #fff3cd; color: #856404; border: 1px solid #ffeaa7; border-radius: 4px; padding: 1px 6px; margin-right: 6px; font-weight: 500; white-space: nowrap !important; flex-shrink: 0 !important; }
+
+    /* 手机 PDF 入口 */
+    .pdf-mobile-card { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px 16px; background: #f8f9fa; border: 1px dashed var(--border-color); border-radius: 8px; text-align: center; gap: 10px; }
+    .pdf-mobile-icon { font-size: 2.6rem; }
+    .pdf-mobile-text { font-size: 1.05rem; color: #666; font-family: "Fangsong", "仿宋", sans-serif; }
+    .pdf-mobile-btn { display: inline-block; padding: 10px 24px; background: var(--primary-color); color: white; border-radius: 6px; text-decoration: none; font-size: 1rem; font-family: "Fangsong", "仿宋", sans-serif; transition: background 0.2s; }
+    .pdf-mobile-btn:hover { background: var(--secondary-color); }
+
+    /* 终极定制 */
     #panel-romanization, #panel-reading, #panel-intro,
     .lmz-cell-text, .lmz-matrix-rowhead, .lmz-list-table, .lmz-grid-cell {
         font-family: "Be Vietnam Pro", "Fangsong", "仿宋", "Times New Roman", Times, serif !important;
     }
-    .lmz-latin {
-        color: var(--primary-color) !important;
-        font-weight: bold !important;
-        font-family: "Be Vietnam Pro", "Times New Roman", Times, serif !important;
-        display: inline !important; 
-        line-height: 1.5 !important;
-    }
-    .lmz-chinese {
-        color: var(--text-color) !important;
-        font-family: "Fangsong", "仿宋", serif !important;
-        display: inline !important;
-    }
-    .lmz-ipa {
-        font-family: "Times New Roman", Times, serif !important;
-        font-size: 1.05em !important; 
-        color: #666 !important;
-    }
-    .lmz-matrix-rowhead {
-        vertical-align: middle !important;
-        text-align: center !important;
-    }
-    .lmz-matrix-rowhead .lmz-ipa {
-        font-family: "Times New Roman", Times, serif !important;
-        font-size: 1.15rem !important;
-        color: var(--text-color) !important;
-        font-weight: normal !important;
-    }
-    .lmz-glide-row .lmz-chinese {
-        color: var(--text-color) !important;
-    }
-    .lmz-glide-row .lmz-latin, 
-    .lmz-glide-row .lmz-matrix-rowhead {
-        color: var(--primary-color) !important; 
-    }
+    .lmz-latin { color: var(--primary-color) !important; font-weight: bold !important; font-family: "Be Vietnam Pro", "Times New Roman", Times, serif !important; display: inline !important; line-height: 1.5 !important; }
+    .lmz-chinese { color: var(--text-color) !important; font-family: "Fangsong", "仿宋", serif !important; display: inline !important; }
+    .lmz-ipa { font-family: "Times New Roman", Times, serif !important; font-size: 1.05em !important; color: #666 !important; }
+    .lmz-matrix-rowhead { vertical-align: middle !important; text-align: center !important; }
+    .lmz-matrix-rowhead .lmz-ipa { font-family: "Times New Roman", Times, serif !important; font-size: 1.15rem !important; color: var(--text-color) !important; font-weight: normal !important; }
+    .lmz-glide-row .lmz-chinese { color: var(--text-color) !important; }
+    .lmz-glide-row .lmz-latin, .lmz-glide-row .lmz-matrix-rowhead { color: var(--primary-color) !important; }
 
-    /* ===== 响应式 ===== */
+    /* 响应式 */
     @media (max-width: 900px) {
         body { padding: 8px; }
         .app-layout { flex-direction: column; gap: 12px; }
@@ -301,104 +278,12 @@
         .results-header { flex-direction: column; align-items: flex-start; gap: 6px; }
         .result-item { padding: 14px; }
         .character { font-size: 2rem; }
+        footer { font-size: 0.95rem; }
         .reading-item-header > div, .intro-summary { flex-wrap: wrap; gap: 6px; }
         .reading-title { word-break: break-word; }
-        footer { font-size: 0.95rem; }
     }
     @media (max-width: 480px) {
         .main-title { font-size: 1.6rem; }
-    }
-    /* ===== 简介部分的卡片框 ===== */
-    .intro-section {
-        border: 1px solid var(--border-color) !important; /* 边框颜色 */
-        border-radius: 8px !important;                    /* 圆角 */
-        padding: 16px 20px !important;                    /* 内边距，让文字不贴边 */
-        background-color: #f9fafc !important;             /* 背景色（微微发灰，区别于纯白） */
-        margin-bottom: 16px !important;                   /* 卡片之间的间距 */
-        box-shadow: 0 1px 3px rgba(0,0,0,0.02) !important;/* 极淡的阴影，增加立体感 */
-    }
-    /* 如果觉得灰底不好看，想要纯白底，可以把上面那句 background-color 改为：#ffffff */
-    
-    /* 简介折叠与置顶 */
-    .pin-tag {
-        display: inline-block;
-        font-size: 0.75rem;
-        background: #fff3cd;
-        color: #856404;
-        border: 1px solid #ffeaa7;
-        border-radius: 4px;
-        padding: 1px 6px;
-        margin-right: 6px;
-        font-weight: 500;
-        white-space: nowrap !important; /* 👈 强制不换行 */
-        flex-shrink: 0 !important;      /* 👈 不被长标题挤压变形 */
-    }
-
-    .intro-section {
-        border: 1px solid var(--border-color) !important;
-        border-radius: 8px !important;
-        padding: 0 !important; /* 取消内边距，由内部 body 控制 */
-        background-color: #f9fafc !important;
-        margin-bottom: 16px !important;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.02) !important;
-        overflow: hidden;
-    }
-
-    .intro-summary {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 16px 20px;
-        cursor: pointer;
-        font-weight: 600;
-        font-size: 1.15rem;
-        color: var(--primary-color);
-        list-style: none;
-        user-select: none;
-    }
-    .intro-summary::-webkit-details-marker { display: none; }
-
-    .intro-body {
-        padding: 0 20px 16px;
-    }
-    .intro-body p {
-        margin-bottom: 6px;
-        line-height: 1.7;
-    }
-        /* 手机端 PDF 阅读入口 */
-    .pdf-mobile-card {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 30px 16px;
-        background: #f8f9fa;
-        border: 1px dashed var(--border-color);
-        border-radius: 8px;
-        text-align: center;
-        gap: 10px;
-    }
-    .pdf-mobile-icon {
-        font-size: 2.6rem;
-    }
-    .pdf-mobile-text {
-        font-size: 1.05rem;
-        color: #666;
-        font-family: "Fangsong", "仿宋", sans-serif;
-    }
-    .pdf-mobile-btn {
-        display: inline-block;
-        padding: 10px 24px;
-        background: var(--primary-color);
-        color: white;
-        border-radius: 6px;
-        text-decoration: none;
-        font-size: 1rem;
-        font-family: "Fangsong", "仿宋", sans-serif;
-        transition: background 0.2s;
-    }
-    .pdf-mobile-btn:hover {
-        background: var(--secondary-color);
     }
 </style>
 </head>
@@ -420,6 +305,7 @@
                 </div>
             </header>
 
+            <!-- 查字 -->
             <section class="panel-section" id="panel-character">
                 <div class="search-section character-search" id="character-search-section">
                     <div class="search-mode">
@@ -435,10 +321,15 @@
                             <input type="checkbox" id="character-exact-match" class="exact-match-checkbox">
                             <label for="character-exact-match">精確匹配</label>
                         </div>
+                        <div class="exact-match-option">
+                            <input type="checkbox" id="character-any-match" class="exact-match-checkbox">
+                            <label for="character-any-match">任一匹配</label>
+                        </div>
                     </div>
                 </div>
             </section>
 
+            <!-- 查詞 -->
             <section class="panel-section hidden" id="panel-vocab">
                 <div class="search-section vocab-search" id="vocab-search-section">
                     <div class="search-mode">
@@ -456,6 +347,10 @@
                                 <input type="checkbox" id="vocab-exact-match" class="exact-match-checkbox">
                                 <label for="vocab-exact-match">精確匹配</label>
                             </div>
+                            <div class="exact-match-option">
+                                <input type="checkbox" id="vocab-any-match" class="exact-match-checkbox">
+                                <label for="vocab-any-match">任一匹配</label>
+                            </div>
                             <div class="category-filter">
                                 <label for="vocab-category-select">分類篩選：</label>
                                 <select id="vocab-category-select" class="category-select"><option value="all">全部類別</option></select>
@@ -472,6 +367,10 @@
                                 <input type="checkbox" id="definition-exact-match" class="exact-match-checkbox">
                                 <label for="definition-exact-match">精確匹配</label>
                             </div>
+                            <div class="exact-match-option">
+                                <input type="checkbox" id="definition-any-match" class="exact-match-checkbox">
+                                <label for="definition-any-match">任一匹配</label>
+                            </div>
                             <div class="category-filter">
                                 <label for="definition-category-select">分類篩選：</label>
                                 <select id="definition-category-select" class="category-select"><option value="all">全部類別</option></select>
@@ -481,14 +380,17 @@
                 </div>
             </section>
 
+            <!-- 羅馬字方案 -->
             <section class="panel-section hidden" id="panel-romanization">
                 <div id="romanization-container"><div class="loading"><div class="spinner"></div><p>正在加載羅馬字方案……</p></div></div>
             </section>
 
+            <!-- 閱讀 -->
             <section class="panel-section hidden" id="panel-reading">
                 <div id="reading-container"><div class="loading"><div class="spinner"></div><p>正在加載閱讀內容……</p></div></div>
             </section>
 
+            <!-- 簡介 -->
             <section class="panel-section hidden" id="panel-intro">
                 <div id="intro-container"><div class="loading"><div class="spinner"></div><p>正在加載簡介……</p></div></div>
             </section>
@@ -543,25 +445,16 @@ function decodeHtmlEntities(str) {
 const CONFIG = {
     DICTIONARY_JSON_URL: 'https://raw.githubusercontent.com/Seing-ji/DICTIONARY_of_Suixi_Vernacular_of_Yue_Chinese/main/DICTIONARY.json',
     VOCABULARY_JSON_URL: 'https://raw.githubusercontent.com/Seing-ji/DICTIONARY_of_Suixi_Vernacular_of_Yue_Chinese/main/VOCABULARY.json',
-    MAX_RESULTS: 1000,
+    MAX_RESULTS: 8000,
     AUDIO_CACHE: new Map(),
     DEFAULT_VOLUME: 0.7,
     SEPARATOR: /[,，\s]+/,
     COMMA_SEPARATOR: /[,，]+/
 };
 
-function toJsDelivrUrl(url) {
-    if (!url) return null;
-    return url.replace(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\/(.+)$/, 'https://cdn.jsdelivr.net/gh/$1/$2@$3/$4');
-}
-function toStaticallyUrl(url) {
-    if (!url) return null;
-    return url.replace(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\/(.+)$/, 'https://cdn.statically.io/gh/$1/$2/$3/$4');
-}
-function toGitHubPagesUrl(url) {
-    if (!url) return null;
-    return url.replace(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\/(.+)$/, 'https://$1.github.io/$2/$4');
-}
+function toJsDelivrUrl(url) { if (!url) return null; return url.replace(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\/(.+)$/, 'https://cdn.jsdelivr.net/gh/$1/$2@$3/$4'); }
+function toStaticallyUrl(url) { if (!url) return null; return url.replace(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\/(.+)$/, 'https://cdn.statically.io/gh/$1/$2/$3/$4'); }
+function toGitHubPagesUrl(url) { if (!url) return null; return url.replace(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\/(.+)$/, 'https://$1.github.io/$2/$4'); }
 function getAudioSources(originalUrl) {
     if (!originalUrl) return [];
     const sources = [], seen = new Set();
@@ -593,6 +486,7 @@ async function fetchAudioWithFallback(sources, timeoutMs = 15000) {
 
 let dictionaryData = [], vocabularyData = [];
 let currentMainMode = 'character', currentSubMode = 'character', exactMatch = false;
+let anyMatch = { character: false, vocab: false, definition: false };
 let currentAudio = null, currentPlayingButton = null;
 let currentVolume = CONFIG.DEFAULT_VOLUME, categoryOptions = new Set();
 let contentCache = { intro: null, roman: null, readings: [] };
@@ -619,6 +513,11 @@ const exactMatchCheckboxes = {
     character: document.getElementById('character-exact-match'),
     vocab: document.getElementById('vocab-exact-match'),
     definition: document.getElementById('definition-exact-match')
+};
+const anyMatchCheckboxes = {
+    character: document.getElementById('character-any-match'),
+    vocab: document.getElementById('vocab-any-match'),
+    definition: document.getElementById('definition-any-match')
 };
 const categorySelects = {
     vocab: document.getElementById('vocab-category-select'),
@@ -649,7 +548,7 @@ function formatExampleTextWithBrackets(text) {
 
 function generateExamplesHtml(examples, itemIdx) {
     let h = '';
-    examples.forEach((ex, exIdx) => {
+    examples.forEach((ex) => {
         const hasAudio = !!(ex.例句音頻 && ex.例句音頻.length);
         let exText = ex.例句 || '';
         if (exText) exText = formatExampleTextWithBrackets(exText);
@@ -777,6 +676,12 @@ function setupEventListeners() {
         exactMatch = this.checked; updateSearchHint();
     }));
 
+    Object.keys(anyMatchCheckboxes).forEach(k => {
+        if (anyMatchCheckboxes[k]) anyMatchCheckboxes[k].addEventListener('change', function () {
+            anyMatch[k] = this.checked;
+        });
+    });
+
     searchInputs.character.addEventListener('keypress', e => { if (e.key === 'Enter' && e.target.value.trim()) performSearch(e.target.value.trim()); });
     searchInputs.vocab.addEventListener('keypress', e => {
         if (e.key === 'Enter') { const q = e.target.value.trim(); if (q) performSearch(q); else handleEmptySearch('vocab'); }
@@ -805,14 +710,8 @@ function setupEventListeners() {
     if (mobileOverlay) mobileOverlay.addEventListener('click', closeMobileMenu);
 }
 
-function openMobileMenu() {
-    sideNav.classList.add('open');
-    mobileOverlay.classList.add('active');
-}
-function closeMobileMenu() {
-    sideNav.classList.remove('open');
-    mobileOverlay.classList.remove('active');
-}
+function openMobileMenu() { sideNav.classList.add('open'); mobileOverlay.classList.add('active'); }
+function closeMobileMenu() { sideNav.classList.remove('open'); mobileOverlay.classList.remove('active'); }
 
 function handleVolumeKeys(e) {
     if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
@@ -872,12 +771,9 @@ async function renderIntro() {
     const el = document.getElementById('intro-container');
     if (!contentCache.intro) { el.innerHTML = `<div class="no-results"><p>暫無簡介內容</p></div>`; return; }
     const c = contentCache.intro;
-    
-    // 先对 sections 按 pinned 排序
     const sections = [...(c.sections || [])].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
-
     el.innerHTML = `<h2>${c.title || '簡介'}</h2>` + sections.map(s => {
-        const pinTag = s.pinned ? `<span class="pin-tag">🎯 置頂</span>` : '';
+        const pinTag = s.pinned ? `<span class="pin-tag">📌 置頂</span>` : '';
         return `<details class="intro-section">
             <summary class="intro-summary">
                 <span class="intro-heading">${pinTag}${s.heading || ''}</span>
@@ -961,42 +857,121 @@ function searchData(query) {
     return [];
 }
 
-function searchDictionary(query) {
-    const terms = exactMatch ? query.split(CONFIG.COMMA_SEPARATOR).filter(t => t.trim().length) : query.split(CONFIG.SEPARATOR).filter(t => t.length);
-    const res = [];
-    if (currentSubMode === 'character') {
-        if (exactMatch) { const set = new Set(terms.map(t => t.trim())); dictionaryData.forEach(i => { if (i.單字 && set.has(i.單字)) res.push(i); }); }
-        else dictionaryData.forEach(i => { if (i.單字) for (const t of terms) if (i.單字.includes(t)) { res.push(i); break; } });
-    } else {
-        if (exactMatch) { const set = new Set(terms.map(t => t.trim())); dictionaryData.forEach(i => { if (i.LMZ && set.has(i.LMZ)) res.push(i); }); }
-        else dictionaryData.forEach(i => { if (i.LMZ) for (const t of terms) if (i.LMZ.includes(t)) { res.push(i); break; } });
+/* ========== 模糊匹配打分 ========== */
+function normalizeForMatch(s) {
+    return (s || '').toLowerCase()
+        .replace(/[-_]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+function scoreMatch(target, query) {
+    const t = normalizeForMatch(target);
+    const q = normalizeForMatch(query);
+    if (!q || !t) return 0;
+    if (t === q) return 1000;
+    if (t.startsWith(q)) return 800;
+    if (t.includes(q)) return 600;
+    const qWords = q.split(' ').filter(Boolean);
+    const tWords = t.split(' ').filter(Boolean);
+    let hitCount = 0;
+    for (const qw of qWords) {
+        let found = false;
+        for (const tw of tWords) if (tw.includes(qw)) { found = true; break; }
+        if (found) hitCount++;
     }
-    return res.slice(0, CONFIG.MAX_RESULTS);
+    if (hitCount === 0) return 0;
+    let score = 200 * (hitCount / qWords.length);
+    if (t.includes(qWords.join(' '))) score += 300;
+    return score;
+}
+
+function scoreFieldsMulti(fields, terms, isAnyMatch) {
+    if (!terms.length) return 0;
+    if (isAnyMatch) {
+        let best = 0;
+        for (const t of terms) for (const f of fields) { const s = scoreMatch(f, t); if (s > best) best = s; }
+        return best;
+    }
+    let total = 0;
+    for (const t of terms) {
+        let bestForTerm = 0;
+        for (const f of fields) { const s = scoreMatch(f, t); if (s > bestForTerm) bestForTerm = s; }
+        if (bestForTerm === 0) return 0;
+        total += bestForTerm;
+    }
+    total = total / terms.length;
+    const joined = normalizeForMatch(terms.join(' '));
+    for (const f of fields) {
+        const tf = normalizeForMatch(f);
+        if (tf === joined) { total += 1000; break; }
+        if (tf.startsWith(joined)) { total += 600; break; }
+        if (tf.includes(joined)) { total += 400; break; }
+    }
+    return total;
+}
+
+function fuzzySearch(list, getFields, query, isAnyMatch) {
+    const terms = query.split(CONFIG.SEPARATOR).filter(t => t.length);
+    if (!terms.length) return [];
+    const scored = [];
+    for (const item of list) {
+        const fields = getFields(item).filter(Boolean);
+        const s = scoreFieldsMulti(fields, terms, isAnyMatch);
+        if (s > 0) scored.push({ item, score: s });
+    }
+    scored.sort((a, b) => b.score - a.score);
+    return scored.slice(0, CONFIG.MAX_RESULTS).map(x => x.item);
+}
+
+function searchDictionary(query) {
+    const isAny = anyMatch.character;
+    if (exactMatch) {
+        const terms = query.split(CONFIG.COMMA_SEPARATOR).filter(t => t.trim().length).map(t => t.trim());
+        const set = new Set(terms);
+        const res = [];
+        dictionaryData.forEach(i => {
+            const key = currentSubMode === 'character' ? i.單字 : i.LMZ;
+            if (key && set.has(key)) res.push(i);
+        });
+        return res.slice(0, CONFIG.MAX_RESULTS);
+    }
+    const getFields = i => currentSubMode === 'character' ? [i.單字] : [i.LMZ];
+    return fuzzySearch(dictionaryData, getFields, query, isAny);
 }
 
 function searchVocabulary(query) {
-    const terms = exactMatch ? query.split(CONFIG.COMMA_SEPARATOR).filter(t => t.trim().length) : query.split(CONFIG.SEPARATOR).filter(t => t.length);
+    const isAny = anyMatch.vocab;
     const cat = categorySelects.vocab.value;
     const filtered = cat === 'all' ? vocabularyData : vocabularyData.filter(i => i.類別 === cat);
-    const res = [];
-    if (currentSubMode === 'vocab-lmz') {
-        if (exactMatch) { const set = new Set(terms.map(t => t.trim())); filtered.forEach(i => { if (i.LMZ && set.has(i.LMZ)) res.push(i); }); }
-        else filtered.forEach(i => { if (i.LMZ) for (const t of terms) if (i.LMZ.includes(t)) { res.push(i); break; } });
-    } else {
-        if (exactMatch) { const set = new Set(terms.map(t => t.trim())); filtered.forEach(i => { if (i.詞條 && set.has(i.詞條)) res.push(i); }); }
-        else filtered.forEach(i => { if (i.詞條) for (const t of terms) if (i.詞條.includes(t)) { res.push(i); break; } });
+    if (exactMatch) {
+        const terms = query.split(CONFIG.COMMA_SEPARATOR).filter(t => t.trim().length).map(t => t.trim());
+        const set = new Set(terms);
+        const res = [];
+        filtered.forEach(i => {
+            const key = currentSubMode === 'vocab-lmz' ? i.LMZ : i.詞條;
+            if (key && set.has(key)) res.push(i);
+        });
+        return res.slice(0, CONFIG.MAX_RESULTS);
     }
-    return res.slice(0, CONFIG.MAX_RESULTS);
+    const getFields = i => currentSubMode === 'vocab-lmz' ? [i.LMZ] : [i.詞條];
+    return fuzzySearch(filtered, getFields, query, isAny);
 }
 
 function searchDefinition(query) {
-    const terms = query.split(CONFIG.SEPARATOR).filter(t => t.length);
+    const isAny = anyMatch.definition;
     const cat = categorySelects.definition.value;
     const filtered = cat === 'all' ? vocabularyData : vocabularyData.filter(i => i.類別 === cat);
-    const res = [];
-    if (exactMatch) filtered.forEach(i => { if (i.釋義) for (const t of terms) if (i.釋義 === t) { res.push(i); break; } });
-    else filtered.forEach(i => { if (i.釋義) for (const t of terms) if (i.釋義.includes(t)) { res.push(i); break; } });
-    return res.slice(0, CONFIG.MAX_RESULTS);
+    if (exactMatch) {
+        const terms = query.split(CONFIG.SEPARATOR).filter(t => t.length);
+        const res = [];
+        filtered.forEach(i => {
+            if (i.釋義 && terms.some(t => i.釋義 === t)) res.push(i);
+        });
+        return res.slice(0, CONFIG.MAX_RESULTS);
+    }
+    const getFields = i => [i.釋義];
+    return fuzzySearch(filtered, getFields, query, isAny);
 }
 
 function showMessage(msg) {
@@ -1039,11 +1014,7 @@ function playAudio(url, btn) {
     currentAudio.play().catch(() => { resetAudioButton(btn); currentAudio = null; currentPlayingButton = null; });
 }
 function stopCurrentAudio() {
-    if (currentAudio) {
-        currentAudio.pause(); currentAudio.currentTime = 0;
-        resetAudioButton(currentPlayingButton);
-        currentAudio = null; currentPlayingButton = null;
-    }
+    if (currentAudio) { currentAudio.pause(); currentAudio.currentTime = 0; resetAudioButton(currentPlayingButton); currentAudio = null; currentPlayingButton = null; }
 }
 function resetAudioButton(btn) { if (btn) { btn.classList.remove('playing'); btn.title = '播放發音'; btn.disabled = false; btn.style.opacity = ''; } }
 
