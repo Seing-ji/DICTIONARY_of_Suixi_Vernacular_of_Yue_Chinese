@@ -109,6 +109,8 @@
     .example-bracket-line { display: block; margin-top: 4px; font-size: 0.98rem; line-height: 1.5; }
     .example-lmz { font-size: 1.2rem; color: var(--primary-color); margin-bottom: 4px; padding-right: 38px; word-break: break-word; }
     .example-translation { font-size: 0.92rem; color: #666; font-style: italic; padding-right: 38px; }
+    .syn-tag { display: inline-block; font-size: 0.78rem; background: #fdecea; color: var(--definition-color); border-radius: 4px; padding: 1px 8px; }
+    .syn-match { background: #fff3cd; color: #856404; border-radius: 3px; padding: 0 2px; }
 
     .audio-play-btn {
         background: white; color: var(--audio-color); border: 1px solid var(--audio-color); border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 0; transition: all .2s; padding: 0; width: 34px; height: 34px;
@@ -452,6 +454,9 @@ const CONFIG = {
     COMMA_SEPARATOR: /[,，]+/
 };
 
+/* 近义词表（从 content/synonyms.json 加载） */
+let SYNONYMS = {};
+
 function toJsDelivrUrl(url) { if (!url) return null; return url.replace(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\/(.+)$/, 'https://cdn.jsdelivr.net/gh/$1/$2@$3/$4'); }
 function toStaticallyUrl(url) { if (!url) return null; return url.replace(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\/(.+)$/, 'https://cdn.statically.io/gh/$1/$2/$3/$4'); }
 function toGitHubPagesUrl(url) { if (!url) return null; return url.replace(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\/(.+)$/, 'https://$1.github.io/$2/$4'); }
@@ -546,7 +551,7 @@ function formatExampleTextWithBrackets(text) {
     return text.replace(/〔([^〔〕]+)〕/g, '<div class="example-bracket-line">〔$1〕</div>');
 }
 
-function generateExamplesHtml(examples, itemIdx) {
+function generateExamplesHtml(examples) {
     let h = '';
     examples.forEach((ex) => {
         const hasAudio = !!(ex.例句音頻 && ex.例句音頻.length);
@@ -583,12 +588,14 @@ async function init() {
 
 async function loadContentFiles() {
     const safeJson = (url, fb) => fetch(url).then(r => r.ok ? r.json() : fb).catch(() => fb);
-    const [intro, roman, readings] = await Promise.all([
+    const [intro, roman, readings, synonyms] = await Promise.all([
         safeJson('content/intro.json', null),
         safeJson('content/romanization.json', null),
-        safeJson('content/readings.json', [])
+        safeJson('content/readings.json', []),
+        safeJson('content/synonyms.json', {})
     ]);
     contentCache = { intro, roman, readings };
+    SYNONYMS = synonyms || {};
 }
 
 async function loadAllData() {
@@ -808,6 +815,7 @@ function displayResultsWithBanner(results, bannerText) {
 function buildVocabResultHtml(item, idx) {
     const hasAudio = !!(item.audioUrl && item.audioUrl.length);
     const hasExamples = item.例句列表 && item.例句列表.length;
+    const synHit = item.__synHit ? `<div class="detail-item"><span class="label">提示：</span><span class="syn-tag">近似義匹配</span></div>` : '';
     return `<div class="result-item">
         <div class="character">${item.詞條 || '無詞條'}</div>
         <div class="details">
@@ -819,8 +827,9 @@ function buildVocabResultHtml(item, idx) {
                 </div>
             </div>
             ${item.釋義 ? `<div class="detail-item"><span class="label">釋義：</span><span>${item.釋義}</span></div>` : ''}
+            ${synHit}
         </div>
-        ${hasExamples ? `<div class="example-container"><div class="example-header">📖 例句 (${item.例句列表.length}個)</div><div class="example-items">${generateExamplesHtml(item.例句列表, idx)}</div></div>` : ''}
+        ${hasExamples ? `<div class="example-container"><div class="example-header">📖 例句 (${item.例句列表.length}個)</div><div class="example-items">${generateExamplesHtml(item.例句列表)}</div></div>` : ''}
     </div>`;
 }
 
@@ -958,20 +967,46 @@ function searchVocabulary(query) {
     return fuzzySearch(filtered, getFields, query, isAny);
 }
 
+/* ========== 释义反查（含近义词扩展） ========== */
 function searchDefinition(query) {
     const isAny = anyMatch.definition;
     const cat = categorySelects.definition.value;
     const filtered = cat === 'all' ? vocabularyData : vocabularyData.filter(i => i.類別 === cat);
+
+    const baseTerms = query.split(CONFIG.SEPARATOR).filter(t => t.length);
+    const expandedSet = new Set(baseTerms);
+    baseTerms.forEach(t => {
+        if (SYNONYMS[t]) SYNONYMS[t].forEach(s => expandedSet.add(s));
+    });
+    const allTerms = Array.from(expandedSet);
+
     if (exactMatch) {
-        const terms = query.split(CONFIG.SEPARATOR).filter(t => t.length);
         const res = [];
         filtered.forEach(i => {
-            if (i.釋義 && terms.some(t => i.釋義 === t)) res.push(i);
+            if (!i.釋義) return;
+            const direct = baseTerms.some(t => i.釋義 === t);
+            const syn = !direct && allTerms.some(t => i.釋義 === t);
+            if (direct || syn) res.push({ ...i, __synHit: syn });
         });
         return res.slice(0, CONFIG.MAX_RESULTS);
     }
-    const getFields = i => [i.釋義];
-    return fuzzySearch(filtered, getFields, query, isAny);
+
+    const scored = [];
+    filtered.forEach(i => {
+        if (!i.釋義) return;
+        let best = 0;
+        for (const t of allTerms) {
+            const s = scoreMatch(i.釋義, t);
+            if (s > best) best = s;
+        }
+        if (best > 0) {
+            const directHit = baseTerms.some(t => scoreMatch(i.釋義, t) > 0);
+            if (!directHit) best *= 0.8;
+            scored.push({ item: { ...i, __synHit: !directHit }, score: best });
+        }
+    });
+    scored.sort((a, b) => b.score - a.score);
+    return scored.slice(0, CONFIG.MAX_RESULTS).map(x => x.item);
 }
 
 function showMessage(msg) {
