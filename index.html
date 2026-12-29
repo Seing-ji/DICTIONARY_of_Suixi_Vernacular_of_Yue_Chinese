@@ -95,8 +95,11 @@
     .vocab-result .character { color: var(--vocab-color); background-color: #f0f8e8; }
     .definition-result .character { color: var(--definition-color); background-color: #f8e8e8; }
     .details { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    .detail-item { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 10px; width: 100%; }
-    .label { font-weight: bold; color: var(--primary-color); min-width: 64px; font-size: 1.1rem; flex-shrink: 0; white-space: nowrap; line-height: 1.4; }
+    .detail-item { display: flex; align-items: flex-start; flex-wrap: nowrap; gap: 10px; width: 100%; }
+    .label { font-weight: bold; color: var(--primary-color); min-width: 56px; font-size: 1.1rem; flex-shrink: 0; white-space: nowrap; line-height: 1.6; }
+    .detail-item > span:not(.label),
+    .detail-item > .lmz-value,
+    .detail-item > div:not(.meta-group):not(.audio-container) { flex: 1 1 0; min-width: 0; line-height: 1.6; word-break: break-word; overflow-wrap: anywhere; }
     .lmz-value { font-size: 1.25rem !important; line-height: 1.4; word-break: break-word; }
     .meta-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .category-tag { display: inline-block; background: #e8f4f8; color: #2c5282; padding: 4px 10px; border-radius: 6px; font-size: 0.85rem; white-space: nowrap; }
